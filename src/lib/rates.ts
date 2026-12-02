@@ -4,9 +4,6 @@ import type { Locale } from "@/lib/site";
 
 type L10n = Record<Locale, string>;
 
-/** Condo promo shown next to the normal price (same -10% as the rest of the site). */
-export const CONDO_PROMO = 0.1;
-
 export const CONDO_RATES: { id: "general" | "deep"; name: L10n; price: number; hours: number; overtime: number }[] = [
   {
     id: "general",
@@ -24,8 +21,6 @@ export const CONDO_RATES: { id: "general" | "deep"; name: L10n; price: number; h
   },
 ];
 export const CONDO_SIZE = "25–50";
-
-export const condoPromoPrice = (price: number) => Math.round(price * (1 - CONDO_PROMO));
 
 export const WEEKLY_MIN_HOURS = 3;
 /** Saved when 2 cleaners are booked together for the same 3-hour visit. */
@@ -106,7 +101,6 @@ export const RATE_TEXT: Record<
     extraCharge: string;
     perHour: string;
     sqm: string;
-    promo: string;
     notesTitle: string;
     condoNotes: string[];
     weeklyTitle: string;
@@ -165,7 +159,6 @@ export const RATE_TEXT: Record<
     extraCharge: "Additional charge",
     perHour: "/ hour",
     sqm: "sq.m.",
-    promo: "Promo",
     notesTitle: "Notes and conditions",
     condoNotes: [
       "Prices are for one-time cleaning services.",
@@ -248,7 +241,6 @@ export const RATE_TEXT: Record<
     extraCharge: "ค่าบริการเพิ่ม",
     perHour: "/ ชั่วโมง",
     sqm: "ตร.ม.",
-    promo: "โปร",
     notesTitle: "หมายเหตุและเงื่อนไข",
     condoNotes: [
       "ราคานี้สำหรับบริการทำความสะอาดครั้งเดียว",
@@ -328,7 +320,6 @@ export const RATE_TEXT: Record<
     extraCharge: "အပိုကြေး",
     perHour: "/ နာရီ",
     sqm: "စတုရန်းမီတာ",
-    promo: "Promo",
     notesTitle: "မှတ်ချက်နှင့် စည်းကမ်းချက်များ",
     condoNotes: [
       "ဤဈေးနှုန်းများသည် တစ်ကြိမ်တည်း သန့်ရှင်းရေး ဝန်ဆောင်မှုအတွက် ဖြစ်ပါသည်။",
@@ -411,7 +402,6 @@ export const RATE_TEXT: Record<
     extraCharge: "加收费用",
     perHour: "/ 小时",
     sqm: "平米",
-    promo: "优惠",
     notesTitle: "备注与条款",
     condoNotes: [
       "以上价格适用于单次清洁服务。",
@@ -491,7 +481,6 @@ export const RATE_TEXT: Record<
     extraCharge: "Доплата",
     perHour: "/ час",
     sqm: "кв.м",
-    promo: "Акция",
     notesTitle: "Примечания и условия",
     condoNotes: [
       "Цены указаны за разовую уборку.",

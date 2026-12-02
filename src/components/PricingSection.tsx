@@ -28,7 +28,6 @@ export interface PricingItem {
     highlight: string;
   };
   startingPriceThb: number;
-  promoPriceThb?: number;
 }
 
 export const PRICING_ITEMS: PricingItem[] = [
@@ -58,7 +57,6 @@ export const PRICING_ITEMS: PricingItem[] = [
       highlight: "Dusting, vacuuming, mopping, bathroom & balcony sanitization",
     },
     startingPriceThb: 1000,
-    promoPriceThb: 900,
   },
   {
     id: "condo-deep",
@@ -86,7 +84,6 @@ export const PRICING_ITEMS: PricingItem[] = [
       highlight: "Intensive lime-scale removal, glass, window tracks & tile grouts",
     },
     startingPriceThb: 1400,
-    promoPriceThb: 1260,
   },
   {
     id: "weekly-cleaning",
@@ -141,7 +138,6 @@ export const PRICING_ITEMS: PricingItem[] = [
       highlight: "Inside cabinets, appliances, full sanitize for landlord inspection",
     },
     startingPriceThb: 1400,
-    promoPriceThb: 1260,
   },
   {
     id: "townhouse-basic",
@@ -162,7 +158,6 @@ export const PRICING_ITEMS: PricingItem[] = [
       highlight: "Multi-floor sweeping, mopping, common areas, rooms & bathrooms",
     },
     startingPriceThb: 1100,
-    promoPriceThb: 990,
   },
   {
     id: "townhouse-deep",
@@ -183,7 +178,6 @@ export const PRICING_ITEMS: PricingItem[] = [
       highlight: "Comprehensive detail clean, windows, door tracks, deep grime removal",
     },
     startingPriceThb: 1400,
-    promoPriceThb: 1260,
   },
   {
     id: "mattress-cleaning",
@@ -211,7 +205,6 @@ export const PRICING_ITEMS: PricingItem[] = [
       highlight: "Hot steam extraction, eliminates dust mites, sweat stains & allergens",
     },
     startingPriceThb: 800,
-    promoPriceThb: 720,
   },
   {
     id: "sofa-cleaning",
@@ -232,7 +225,6 @@ export const PRICING_ITEMS: PricingItem[] = [
       highlight: "Fabric fiber renewal, deep stain extraction, mold & odor neutralizer",
     },
     startingPriceThb: 900,
-    promoPriceThb: 810,
   },
   {
     id: "bird-poop-cleaning",
@@ -257,7 +249,6 @@ export const PRICING_ITEMS: PricingItem[] = [
       highlight: "Safe bird droppings removal, disinfectant wash, stain eradication",
     },
     startingPriceThb: 900,
-    promoPriceThb: 800,
   },
   {
     id: "bird-netting-install",
@@ -278,7 +269,6 @@ export const PRICING_ITEMS: PricingItem[] = [
       highlight: "Durable netting installation to permanently prevent bird roosting",
     },
     startingPriceThb: 2000,
-    promoPriceThb: 1800,
   },
   {
     id: "garden-cleaning",
@@ -303,7 +293,6 @@ export const PRICING_ITEMS: PricingItem[] = [
       highlight: "Lawn mowing, leaf clearing, weed removal and outdoor landscaping cleanup",
     },
     startingPriceThb: 1500,
-    promoPriceThb: 1350,
   },
   {
     id: "restaurant-kitchen",
@@ -328,7 +317,6 @@ export const PRICING_ITEMS: PricingItem[] = [
       highlight: "Heavy grease breakdown, exhaust hood, burners, floors and tile degreasing",
     },
     startingPriceThb: 5500,
-    promoPriceThb: 4950,
   },
   {
     id: "post-renovation",
@@ -353,7 +341,6 @@ export const PRICING_ITEMS: PricingItem[] = [
       highlight: "Fine construction dust extraction, paint spot removal, grout cleanup & ready to live",
     },
     startingPriceThb: 2000,
-    promoPriceThb: 1800,
   },
 ];
 
@@ -470,27 +457,12 @@ export default function PricingSection({ lang = "th" }: { lang: Locale }) {
                       </div>
                     </div>
 
-                    {/* Price Tag with 10% Discount (items without promoPriceThb show the plain price) */}
+                    {/* Price Tag */}
                     <div className="mt-4 pt-3 border-t border-slate-100">
-                      {item.promoPriceThb && (
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-1.5">
-                          <span className="text-xs text-slate-400 font-medium line-through whitespace-nowrap">
-                            ฿{item.startingPriceThb.toLocaleString()}
-                          </span>
-                          <span className="px-1.5 py-0.5 rounded text-[10px] font-black bg-red-100 text-red-600 border border-red-200 whitespace-nowrap">
-                            -10%
-                          </span>
-                        </div>
-                        <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-red-700 bg-red-50 border border-red-200/80 px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">
-                          {isEn ? "Nov Promo" : "โปร พ.ย."}
-                        </span>
-                      </div>
-                      )}
-                      <div className="flex items-baseline gap-1.5 mt-1">
+                      <div className="flex items-baseline gap-1.5">
                         <span className="text-xs text-slate-500 font-medium whitespace-nowrap">{t.from}</span>
-                        <span className={`text-2xl sm:text-3xl font-black tracking-tight whitespace-nowrap ${item.promoPriceThb ? "text-red-600" : "text-sky-700"}`}>
-                          ฿{(item.promoPriceThb ?? item.startingPriceThb).toLocaleString()}
+                        <span className="text-2xl sm:text-3xl font-black tracking-tight whitespace-nowrap text-sky-700">
+                          ฿{item.startingPriceThb.toLocaleString()}
                         </span>
                         <span className="text-xs text-slate-500 font-semibold whitespace-nowrap">{t.baht}</span>
                       </div>
