@@ -2,7 +2,6 @@
 // plus the shared transportation-fee table (also used in the pricing section).
 import type { Locale } from "@/lib/site";
 import {
-  CONDO_PROMO,
   CONDO_RATES,
   CONDO_SIZE,
   MAX_DISTANCE_KM,
@@ -12,7 +11,6 @@ import {
   WEEKLY_PAIR_DISCOUNT,
   WEEKLY_RATES,
   WEEKLY_SCOPE,
-  condoPromoPrice,
   weeklyOneCleaner,
   weeklyTwoCleaners,
 } from "@/lib/rates";
@@ -107,7 +105,6 @@ export function TransportFees({ locale, perVisit = false }: { locale: Locale; pe
 
 export function CondoRates({ locale }: { locale: Locale }) {
   const t = RATE_TEXT[locale];
-  const pct = `-${Math.round(CONDO_PROMO * 100)}%`;
   return (
     <section id="rates" className="section bg-slate-50 border-y border-slate-100">
       <div className="container-x">
@@ -120,11 +117,7 @@ export function CondoRates({ locale }: { locale: Locale }) {
               rows={CONDO_RATES.map((r) => [
                 r.name[locale],
                 `${CONDO_SIZE} ${t.sqm}`,
-                <span key="p" className="inline-flex items-baseline gap-2">
-                  <span className="text-lg font-black text-red-600">{baht(condoPromoPrice(r.price))}</span>
-                  <span className="text-xs text-slate-400 line-through">{baht(r.price)}</span>
-                  <span className="px-1.5 py-0.5 rounded text-[10px] font-black bg-red-100 text-red-600 border border-red-200">{pct}</span>
-                </span>,
+                <span key="p" className="text-lg font-black text-sky-700">{baht(r.price)}</span>,
                 <span key="h" className="inline-flex items-center gap-1.5">
                   <IconClock className="w-3.5 h-3.5 text-slate-400" />
                   {fill(t.upToHours, r.hours)}

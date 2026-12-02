@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import type { Dict } from "@/dictionaries";
 import { CHANNELS, HANDLE_CHANNELS, HANDLE_REQUIRED, channelHref, type ChannelId } from "@/lib/channels";
 import { validPhone } from "@/lib/booking";
-import { PHONE_DISPLAY, SERVICE_STARTING_PRICES, hasPromo, toLocale } from "@/lib/site";
+import { PHONE_DISPLAY, SERVICE_STARTING_PRICES, toLocale } from "@/lib/site";
 import {
   CONDO_EXTRA_HOURS,
   CONDO_RATES,
@@ -14,7 +14,6 @@ import {
   WEEKLY_HOUR_CHOICES,
   WEEKLY_PAIR_DISCOUNT,
   WEEKLY_RATES,
-  condoPromoPrice,
   weeklyVisitPrice,
 } from "@/lib/rates";
 import { IconArrow, IconChat, IconCheck, IconMail, IconPhone, IconSms, IconTelegram, IconWhatsApp } from "./icons";
@@ -195,7 +194,7 @@ export default function BookingWizard({
   const condoRate = CONDO_RATES.find((r) => r.id === condoPkg)!;
   const weeklyRate = WEEKLY_RATES.find((r) => r.id === weeklyType)!;
   const estimate = isCondo
-    ? condoPromoPrice(condoRate.price) + extraHours * condoRate.overtime
+    ? condoRate.price + extraHours * condoRate.overtime
     : isWeekly
       ? weeklyVisitPrice(weeklyRate.hourly, cleaners, weeklyHours)
       : 0;
@@ -215,11 +214,9 @@ export default function BookingWizard({
   const channelName = (id: ChannelId) =>
     id === "line" ? "LINE" : id === "whatsapp" ? "WhatsApp" : id === "telegram" ? "Telegram" : id === "sms" ? "SMS" : id === "email" ? b.emailName : b.callName;
 
-  const promoLabel = isTh ? "โปรโมชั่นลด 10% (พ.ย.)" : "10% November Promo";
   const rows: [string, string][] = [
     [b.steps[0], selected?.title ?? ""],
     ...(packageLabel ? [[rt.bkPackage, packageLabel] as [string, string], [rt.bkEstimate, `${baht(estimate)} ${rt.bkPerVisit}`] as [string, string]] : []),
-    ...(selectedPrice && !hasPromo(selectedPrice) ? [] : [[isTh ? "สิทธิ์โปรโมชั่น" : "Promotion", promoLabel] as [string, string]]),
     [b.propertyType, placeType],
     [b.size, size],
     [b.date, date],
@@ -270,11 +267,7 @@ export default function BookingWizard({
         body: JSON.stringify({
           locale,
           serviceSlug: service,
-          service: !selected?.title
-            ? ""
-            : packageTeam
-              ? `${selected.title}: ${packageTeam}${selectedPrice && hasPromo(selectedPrice) ? " (-10% Nov Promo)" : ""}`
-              : `${selected.title} (-10% Nov Promo)`,
+          service: !selected?.title ? "" : packageTeam ? `${selected.title}: ${packageTeam}` : selected.title,
           propertyType: placeType,
           size,
           date,
@@ -336,22 +329,6 @@ export default function BookingWizard({
 
   return (
     <div id="booking" className="card overflow-hidden scroll-mt-36">
-      {/* ACTIVE NOVEMBER 10% PROMO BANNER (not for services without a promo, e.g. weekly) */}
-      {!(selectedPrice && !hasPromo(selectedPrice)) && (
-      <div className="bg-gradient-to-r from-red-600 via-red-500 to-amber-500 px-4 py-2.5 text-white flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold">
-        <div className="flex items-center gap-2">
-          <span className="px-2 py-0.5 rounded-full bg-white text-red-600 font-black text-[11px] uppercase tracking-wider">
-            -10% OFF
-          </span>
-          <span>
-            {isTh
-              ? "คุณได้รับสิทธิ์โปรโมชั่นลด 10% ทุกบริการ (1–30 พ.ย.)"
-              : "10% November Promo automatically applied to your booking (Nov 1–30)"}
-          </span>
-        </div>
-      </div>
-      )}
-
       {step < 3 && (
         <ol className="grid grid-cols-3 border-b border-slate-100">
           {b.steps.map((label, i) => (
@@ -400,11 +377,6 @@ export default function BookingWizard({
                   >
                     <span className="relative w-20 h-16 shrink-0 rounded-xl overflow-hidden bg-sky-50">
                       <Image src={s.image} alt="" fill sizes="80px" unoptimized={s.image.endsWith(".svg")} className="object-cover" />
-                      {p && hasPromo(p) && (
-                        <span className="absolute top-1 right-1 px-1.5 py-0.5 rounded bg-red-600 text-white text-[9px] font-black">
-                          -10%
-                        </span>
-                      )}
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-semibold text-ink">{s.title}</span>
@@ -412,8 +384,7 @@ export default function BookingWizard({
                       {p && (
                         <span className="mt-1 inline-flex items-baseline gap-1.5 text-xs">
                           <span className="text-slate-400">{isTh ? "เริ่มต้น" : "From"}</span>
-                          <span className="font-black text-red-600">฿{p.promo.toLocaleString()}</span>
-                          {hasPromo(p) && <span className="text-[11px] text-slate-400 line-through">฿{p.normal.toLocaleString()}</span>}
+                          <span className="font-black text-sky-700">฿{p.toLocaleString()}</span>
                         </span>
                       )}
                     </span>
@@ -432,9 +403,8 @@ export default function BookingWizard({
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-semibold text-ink">{selected.title}</span>
                   {selectedPrice && (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-50 border border-red-200 text-xs font-bold text-red-600">
-                      <span>{isTh ? "เริ่มต้น" : "From"} ฿{selectedPrice.promo.toLocaleString()}</span>
-                      {hasPromo(selectedPrice) && <span className="text-slate-400 line-through font-normal">฿{selectedPrice.normal.toLocaleString()}</span>}
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-xs font-bold text-sky-700">
+                      {isTh ? "เริ่มต้น" : "From"} ฿{selectedPrice.toLocaleString()}
                     </span>
                   )}
                 </div>
@@ -450,10 +420,7 @@ export default function BookingWizard({
                   <div role="radiogroup" aria-label={rt.bkPackage} className="grid sm:grid-cols-2 gap-3">
                     {CONDO_RATES.map((r) => (
                       <OptionCard key={r.id} active={condoPkg === r.id} onClick={() => setCondoPkg(r.id)} title={r.name[loc]}>
-                        <span className="flex items-baseline gap-2">
-                          <span className="text-lg font-black text-red-600">{baht(condoPromoPrice(r.price))}</span>
-                          <span className="text-xs text-slate-400 line-through">{baht(r.price)}</span>
-                        </span>
+                        <span className="block text-lg font-black text-sky-700">{baht(r.price)}</span>
                         <span className="block text-xs mt-0.5">
                           {fill(rt.upToHours, r.hours)} · {fill(rt.bkExtraAfter, r.overtime)}
                         </span>

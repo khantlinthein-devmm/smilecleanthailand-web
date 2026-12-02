@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getDictionary } from "@/dictionaries";
-import { LINE_URL, PHONE_DISPLAY, PHONE_LINK, SERVICE_STARTING_PRICES, WHATSAPP_NUMBER, hasPromo, pageMeta, toLocale, type Locale } from "@/lib/site";
+import { LINE_URL, PHONE_DISPLAY, PHONE_LINK, SERVICE_STARTING_PRICES, WHATSAPP_NUMBER, pageMeta, toLocale, type Locale } from "@/lib/site";
 import { SERVICES, POSTS, FAQS } from "@/data";
 import JsonLd from "@/components/JsonLd";
 import { faqSchema } from "@/lib/schema";
@@ -22,7 +22,6 @@ import TrustStrip from "@/components/TrustStrip";
 import HomeReviews from "@/components/HomeReviews";
 import HomeFaq from "@/components/HomeFaq";
 import PricingSection from "@/components/PricingSection";
-import PromoBanner from "@/components/PromoBanner";
 import {
   IconArrow,
   IconCalendar,
@@ -221,9 +220,6 @@ export default async function Home({
         </div>
       </Parallax>
 
-      {/* SPECIAL PROMOTION (10% DISCOUNT - NOVEMBER WIDE BANNER + LIGHTBOX) */}
-      <PromoBanner locale={locale} />
-
       {/* 1. STATS */}
       <section className="relative container-x mt-6 md:mt-8 z-10">
         <div className="rounded-3xl overflow-hidden bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-[0_20px_50px_rgba(2,132,199,0.12)] grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-slate-100">
@@ -275,11 +271,6 @@ export default async function Home({
                           {badge.label}
                         </span>
                       )}
-                      {price && hasPromo(price) && (
-                        <span className="absolute top-3 right-3 z-10 px-2 py-0.5 rounded-full text-[11px] font-black bg-red-600 text-white shadow-md">
-                          -10%
-                        </span>
-                      )}
                       <ServiceImage
                         service={s}
                         alt={t.title}
@@ -304,14 +295,9 @@ export default async function Home({
                             <span className="text-xs text-slate-500 font-medium">
                               {locale === "th" ? "เริ่มต้น" : "From"}
                             </span>
-                            <span className="text-lg font-black text-red-600 tracking-tight">
-                              ฿{price.promo.toLocaleString()}
+                            <span className="text-lg font-black text-sky-700 tracking-tight">
+                              ฿{price.toLocaleString()}
                             </span>
-                            {hasPromo(price) && (
-                              <span className="text-xs text-slate-400 line-through">
-                                ฿{price.normal.toLocaleString()}
-                              </span>
-                            )}
                           </div>
                         ) : (
                           <span className="text-xs font-semibold text-sky-600">{dict.common.readMore}</span>
