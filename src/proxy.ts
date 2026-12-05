@@ -21,7 +21,10 @@ export function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
   // Redirect the legacy URL before Next.js applies its normal slash handling.
-  if (pathname === "/cleaning_services/condo-cleaning/") {
+  if (
+    pathname === "/cleaning_services/condo-cleaning/" ||
+    pathname === "/cleaning_services/condo-cleaning"
+  ) {
     const destination = new URL(
       `/en/services/condo-cleaning${request.nextUrl.search}`,
       request.url,
