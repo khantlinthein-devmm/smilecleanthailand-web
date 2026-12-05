@@ -3,8 +3,7 @@ import type { NextConfig } from "next";
 // Pages of the old WordPress site (smilecleanthailand.com) and where they live
 // now, so Google rankings and old links carry over (permanent redirects).
 const OLD_PAGES: [string, string][] = [
-  // Match both forms because Hostinger and Next may normalize trailing slashes.
-  ["/cleaning_services/condo-cleaning/", "/en/services/condo-cleaning"],
+  // Hostinger and Next normalize trailing slashes; proxy handles the slash form first.
   ["/cleaning_services/condo-cleaning", "/en/services/condo-cleaning"],
   ["/about-us", "/en/about"],
   ["/our-services", "/en/services"],
@@ -36,6 +35,8 @@ const OLD_PAGES: [string, string][] = [
 const MAIN_HOST = "smilecleanthailand\\.com";
 
 const nextConfig: NextConfig = {
+  // Let proxy handle the one legacy slash URL before Next normalizes it.
+  skipTrailingSlashRedirect: true,
   experimental: {
     // Shared hosting (e.g. Hostinger) doesn't let Turbopack's PostCSS helper
     // processes connect back, so the build uses webpack (see package.json) and

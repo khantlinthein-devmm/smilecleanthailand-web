@@ -18,8 +18,30 @@ function pickLocale(acceptLanguage: string | null): Locale {
 }
 
 export function proxy(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+
+  // Redirect the legacy URL before Next.js applies its normal slash handling.
+  if (pathname === "/cleaning_services/condo-cleaning/") {
+    const destination = new URL(
+      `/en/services/condo-cleaning${request.nextUrl.search}`,
+      request.url,
+    );
+    return NextResponse.redirect(destination, 301);
+  }
+
+  // Preserve the site's existing no-trailing-slash URL convention.
+  if (pathname !== "/" && pathname.endsWith("/")) {
+    const destination = request.nextUrl.clone();
+    destination.pathname = pathname.slice(0, -1);
+    return NextResponse.redirect(destination, 308);
+  }
+
+  if (pathname !== "/") return NextResponse.next();
+
   const locale = pickLocale(request.headers.get("accept-language"));
   return NextResponse.redirect(new URL(`/${locale}`, request.url));
 }
 
-export const config = { matcher: "/" };
+export const config = {
+  matcher: ["/", "/((?!api|_next/static|_next/image|favicon.ico).*)"],
+};
