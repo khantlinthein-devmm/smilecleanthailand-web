@@ -3,8 +3,6 @@ import type { NextConfig } from "next";
 // Pages of the old WordPress site (smilecleanthailand.com) and where they live
 // now, so Google rankings and old links carry over (permanent redirects).
 const OLD_PAGES: [string, string][] = [
-  // Hostinger and Next normalize trailing slashes; proxy handles the slash form first.
-  ["/cleaning_services/condo-cleaning", "/en/services/condo-cleaning"],
   ["/about-us", "/en/about"],
   ["/our-services", "/en/services"],
   ["/contact-us", "/en/contact"],
