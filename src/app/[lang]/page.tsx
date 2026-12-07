@@ -200,6 +200,7 @@ export default async function Home({
                 sizes="(min-width: 1024px) 520px, 100vw"
                 className="w-full aspect-[1/1] object-cover"
                 priority
+                fetchPriority="high"
               />
             </div>
             <div className="absolute -left-4 sm:-left-8 top-8 bg-white text-ink rounded-2xl shadow-2xl shadow-black/25 px-5 py-4">

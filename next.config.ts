@@ -33,6 +33,9 @@ const OLD_PAGES: [string, string][] = [
 const MAIN_HOST = "smilecleanthailand\\.com";
 
 const nextConfig: NextConfig = {
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   // Let proxy handle the one legacy slash URL before Next normalizes it.
   skipTrailingSlashRedirect: true,
   experimental: {
