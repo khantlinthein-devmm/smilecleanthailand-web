@@ -43,7 +43,10 @@ export async function generateMetadata({
   const locale = toLocale((await params).lang);
   const dict = await getDictionary(locale);
   const meta = pageMeta(locale, "", dict.meta.homeTitle, dict.meta.homeDescription);
-  return { ...meta, title: { absolute: `Smile Clean Thailand — ${dict.meta.homeTitle}` } };
+  const title = dict.meta.homeTitle.includes("Smile Clean")
+    ? dict.meta.homeTitle
+    : `Smile Clean Thailand — ${dict.meta.homeTitle}`;
+  return { ...meta, title: { absolute: title } };
 }
 
 function Stars({ className = "w-4 h-4" }: { className?: string }) {

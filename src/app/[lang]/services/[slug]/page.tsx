@@ -28,6 +28,24 @@ export function generateStaticParams() {
   return out;
 }
 
+const EN_SERVICE_META: Record<string, { title: string; description: string }> = {
+  "condo-cleaning": {
+    title: "Condo Cleaning in Bangkok | Basic & Deep Cleaning",
+    description:
+      "Choose routine or deep cleaning for your Bangkok condo. Send your room size or photos on LINE for a quote from Smile Clean Thailand.",
+  },
+  "deep-cleaning": {
+    title: "Deep Cleaning in Bangkok from ฿1,300 | Smile Clean",
+    description:
+      "Get a thorough clean for kitchens, bathrooms, tile grout and hard-to-reach areas. Ideal for a first clean or after tenants move out.",
+  },
+  "weekly-cleaning": {
+    title: "Weekly Cleaning in Bangkok from ฿840 | Smile Clean",
+    description:
+      "Book regular cleaning for your condo, office, gym or restaurant in Bangkok. Plans start at ฿840 for a three-hour visit.",
+  },
+};
+
 export async function generateMetadata({ params }: { params: Promise<{ lang: string; slug: string }> }): Promise<Metadata> {
   const { lang, slug } = await params;
   const s = SERVICES.find((x) => x.slug === slug);
@@ -35,8 +53,15 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const locale = toLocale(lang);
   const t = s[locale];
   const dict = await getDictionary(locale);
-  const meta = pageMeta(locale, `/services/${slug}`, dict.meta.serviceTitle.replace("{service}", t.title), `${t.short} ${t.body[0]}`);
-  return { ...meta, openGraph: { ...meta.openGraph, title: `${t.title} — ${dict.meta.siteTitle}` } };
+  const override = locale === "en" ? EN_SERVICE_META[slug] : undefined;
+  const title = override?.title ?? dict.meta.serviceTitle.replace("{service}", t.title);
+  const description = override?.description ?? `${t.short} ${t.body[0]}`;
+  const meta = pageMeta(locale, `/services/${slug}`, title, description);
+  return {
+    ...meta,
+    ...(override ? { title: { absolute: override.title } } : {}),
+    openGraph: { ...meta.openGraph, title: override?.title ?? `${t.title} — ${dict.meta.siteTitle}` },
+  };
 }
 
 export default async function ServiceDetail({ params }: { params: Promise<{ lang: string; slug: string }> }) {

@@ -17,19 +17,33 @@ function pickLocale(acceptLanguage: string | null): Locale {
   return DEFAULT_LOCALE;
 }
 
+const LEGACY_SERVICE_SLUGS = new Set([
+  "move-in-move-out",
+  "after-renovation",
+  "house-cleaning",
+  "office-cleaning",
+  "condo-cleaning",
+  "deep-cleaning",
+  "junk-removal",
+]);
+
 export function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
-  // Redirect the legacy URL before Next.js applies its normal slash handling.
-  if (
-    pathname === "/cleaning_services/condo-cleaning/" ||
-    pathname === "/cleaning_services/condo-cleaning"
-  ) {
-    const destination = new URL(
-      `/en/services/condo-cleaning${request.nextUrl.search}`,
-      request.url,
-    );
-    return NextResponse.redirect(destination, 301);
+  // Redirect legacy /Home and /cleaning_services/* URLs before Next.js slash normalization.
+  if (pathname === "/Home" || pathname === "/Home/") {
+    return NextResponse.redirect(new URL(`/en${request.nextUrl.search}`, request.url), 301);
+  }
+
+  if (pathname.startsWith("/cleaning_services/")) {
+    const slug = pathname.slice("/cleaning_services/".length).replace(/\/+$/, "");
+    if (LEGACY_SERVICE_SLUGS.has(slug)) {
+      const destination = new URL(
+        `/en/services/${slug}${request.nextUrl.search}`,
+        request.url,
+      );
+      return NextResponse.redirect(destination, 301);
+    }
   }
 
   // Preserve the site's existing no-trailing-slash URL convention.

@@ -29,9 +29,9 @@ const en = {
     siteTitle: "Smile Clean Thailand | Professional Cleaning Services Bangkok",
     siteDescription:
       "Comprehensive cleaning services in Bangkok: daily maid, deep cleaning, move in/out, after renovation, office cleaning. Eco-friendly products. Free quote.",
-    homeTitle: "Smile Clean Thailand | Professional Cleaning Services Bangkok",
+    homeTitle: "Bangkok Cleaning Services for Homes & Offices | Smile Clean",
     homeDescription:
-      "Best cleaning services in Bangkok for house, condo, office, deep clean, and move-in/out. Fully vetted cleaners, eco-friendly supplies, 100% guarantee.",
+      "Book condo, house or office cleaning in Bangkok. Compare one-off, deep and weekly cleaning options. Equipment and supplies are included.",
     aboutDescription: "Vetted cleaners, eco-friendly products and a 100% satisfaction guarantee — learn about Smile Clean Thailand.",
     servicesDescription: "House, condo, deep, move in/out, after-renovation, office, junk removal and air-con services in Bangkok.",
     faqDescription: "Answers about booking, equipment, service areas and free estimates for cleaning in Bangkok.",
