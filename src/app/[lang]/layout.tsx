@@ -26,6 +26,7 @@ const notoThai = localFont({
   weight: "100 900",
   variable: "--font-thai",
   display: "swap",
+  preload: false,
 });
 
 const notoMyanmar = localFont({
