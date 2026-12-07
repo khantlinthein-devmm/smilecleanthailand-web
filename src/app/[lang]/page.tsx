@@ -1,7 +1,7 @@
 import SplitWords from "@/components/SplitWords";
 import Parallax from "@/components/Parallax";
 import Tilt from "@/components/Tilt";
-import Bubbles3D from "@/components/Bubbles3D";
+import Bubbles3D from "@/components/Bubbles3DClient";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
