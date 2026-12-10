@@ -8,7 +8,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getDictionary } from "@/dictionaries";
 import { pageMeta, toLocale } from "@/lib/site";
-import { POSTS } from "@/data";
+import { postsForLocale } from "@/data";
 import Reveal from "@/components/Reveal";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -20,10 +20,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 export default async function BlogIndex({ params }: { params: Promise<{ lang: string }> }) {
   const locale = toLocale((await params).lang);
   const dict = await getDictionary(locale);
-  const sorted = [...POSTS].sort((a, b) => b.date.localeCompare(a.date));
+  const sorted = postsForLocale(locale).sort((a, b) => b.post.date.localeCompare(a.post.date));
   const featured = sorted[0];
   const rest = sorted.slice(1);
-  const featT = featured[locale];
+  const featT = featured.text;
 
   return (
     <>
@@ -34,12 +34,12 @@ export default async function BlogIndex({ params }: { params: Promise<{ lang: st
           {/* Featured Latest Article (Full-Width 2-Column Hero Card) */}
           <Reveal>
             <Link
-              href={`/${locale}/blog/${featured.slug}`}
+              href={`/${locale}/blog/${featured.post.slug}`}
               className="group card card-hover overflow-hidden grid lg:grid-cols-12 rounded-3xl border border-slate-200/90 bg-white shadow-md hover:shadow-2xl hover:border-sky-300 transition-all duration-300"
             >
               <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[22rem] overflow-hidden bg-sky-50">
                 <Image
-                  src={featured.image}
+                src={featured.post.image}
                   alt={featT.title}
                   fill
                   sizes="(min-width: 1024px) 680px, 100vw"
@@ -54,8 +54,8 @@ export default async function BlogIndex({ params }: { params: Promise<{ lang: st
               <div className="lg:col-span-5 p-7 sm:p-9 lg:p-10 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-semibold text-sky-600">
-                    <time dateTime={featured.date} className="px-2.5 py-1 rounded-md bg-sky-50 border border-sky-100">
-                      {featured.date}
+                    <time dateTime={featured.post.date} className="px-2.5 py-1 rounded-md bg-sky-50 border border-sky-100">
+                      {featured.post.date}
                     </time>
                     <span className="text-slate-400">•</span>
                     <span className="text-slate-500">{locale === "th" ? "คู่มือทำความสะอาด" : "Cleaning Guide"}</span>
@@ -81,10 +81,9 @@ export default async function BlogIndex({ params }: { params: Promise<{ lang: st
             </Link>
           </Reveal>
 
-          {/* Remaining 6 Articles in Symmetrical 3x2 Grid */}
+          {/* Remaining articles */}
           <div className="grid md:grid-cols-3 gap-6">
-            {rest.map((p, i) => {
-              const t = p[locale];
+            {rest.map(({ post: p, text: t }, i) => {
               return (
                 <Reveal key={p.slug} delay={(i % 3) * 80}>
                   <Link

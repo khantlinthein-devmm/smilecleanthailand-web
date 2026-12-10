@@ -36,7 +36,9 @@ export async function GET() {
     "## Frequently asked questions",
     ...FAQS.flatMap((f) => [`### ${f.en.q}`, f.en.a, ""]),
     "## Articles",
-    ...POSTS.map((p) => `- [${p.en.title}](${SITE_URL}/en/blog/${p.slug}): ${p.en.excerpt}`),
+    ...POSTS.flatMap((p) => p.en
+      ? [`- [${p.en.title}](${SITE_URL}/en/blog/${p.slug}): ${p.en.excerpt}`]
+      : []),
     "",
     "## Pages",
     `- [About](${SITE_URL}/en/about)`,

@@ -8,12 +8,12 @@ import { LINE_URL, LOCALES, LOCALE_META, PHONE_DISPLAY, PHONE_LINK, SITE_URL, pa
 import { BUSINESS_ID, breadcrumbSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import { getDictionary } from "@/dictionaries";
-import { POSTS } from "@/data";
+import { POSTS, SERVICES, postsForLocale } from "@/data";
 import CtaBand from "@/components/CtaBand";
 
 export function generateStaticParams() {
   const out: { lang: string; slug: string }[] = [];
-  for (const l of LOCALES) for (const p of POSTS) out.push({ lang: l, slug: p.slug });
+  for (const l of LOCALES) for (const p of POSTS) if (p[l]) out.push({ lang: l, slug: p.slug });
   return out;
 }
 
@@ -23,8 +23,12 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   if (!p) return {};
   const locale = toLocale(lang);
   const t = p[locale];
+  if (!t) return {};
   const meta = pageMeta(locale, `/blog/${slug}`, t.title, t.excerpt);
-  return { ...meta, openGraph: { ...meta.openGraph, type: "article", publishedTime: p.date } };
+  const alternates = LOCALES.every((l) => p[l])
+    ? meta.alternates
+    : { canonical: meta.alternates.canonical };
+  return { ...meta, alternates, openGraph: { ...meta.openGraph, type: "article", publishedTime: p.date } };
 }
 
 export default async function BlogPost({ params }: { params: Promise<{ lang: string; slug: string }> }) {
@@ -32,12 +36,16 @@ export default async function BlogPost({ params }: { params: Promise<{ lang: str
   const locale = toLocale(lang);
   const dict = await getDictionary(locale);
   const p = POSTS.find((x) => x.slug === slug);
-  if (!p) notFound();
+  if (!p || !p[locale]) notFound();
   const t = p[locale];
-  const relatedPosts = [...POSTS]
-    .filter((x) => x.slug !== slug)
-    .sort((a, b) => b.date.localeCompare(a.date))
+  const relatedPosts = postsForLocale(locale)
+    .filter(({ post }) => post.slug !== slug)
+    .sort((a, b) => b.post.date.localeCompare(a.post.date))
     .slice(0, 3);
+  const relatedServices = (p.relatedServices ?? []).flatMap((serviceSlug) => {
+    const service = SERVICES.find((item) => item.slug === serviceSlug);
+    return service ? [service] : [];
+  });
 
   const url = `${SITE_URL}/${locale}/blog/${p.slug}`;
   const jsonLd = [
@@ -144,6 +152,23 @@ export default async function BlogPost({ params }: { params: Promise<{ lang: str
               })}
             </div>
 
+            {relatedServices.length > 0 && (
+              <section className="mt-10 rounded-2xl border border-sky-100 bg-sky-50/70 p-5 sm:p-6" aria-label={dict.nav.services}>
+                <h2 className="font-extrabold text-lg text-ink">{dict.nav.services}</h2>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  {relatedServices.map((service) => (
+                    <Link
+                      key={service.slug}
+                      href={`/${locale}/services/${service.slug}`}
+                      className="inline-flex items-center gap-2 rounded-xl bg-white border border-sky-100 px-4 py-3 text-sm font-bold text-sky-700 hover:border-sky-300 hover:bg-sky-50 transition"
+                    >
+                      {service[locale].title} <IconArrow className="w-4 h-4" />
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
+
             {/* Bottom Article Conversion Banner */}
             <div className="mt-10 rounded-2xl bg-gradient-to-r from-slate-900 via-sky-950 to-slate-900 text-white p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-xl">
               <div>
@@ -204,8 +229,7 @@ export default async function BlogPost({ params }: { params: Promise<{ lang: str
                 {locale === "th" ? "บทความที่น่าสนใจ" : "Related Articles"}
               </div>
               <div className="mt-4 space-y-4">
-                {relatedPosts.map((rp) => {
-                  const rt = rp[locale];
+                {relatedPosts.map(({ post: rp, text: rt }) => {
                   return (
                     <Link
                       key={rp.slug}

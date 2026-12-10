@@ -29,9 +29,9 @@ const en = {
     siteTitle: "Smile Clean Thailand | Professional Cleaning Services Bangkok",
     siteDescription:
       "Comprehensive cleaning services in Bangkok: daily maid, deep cleaning, move in/out, after renovation, office cleaning. Eco-friendly products. Free quote.",
-    homeTitle: "Bangkok Cleaning Services for Homes & Offices | Smile Clean",
+    homeTitle: "Cleaning Services in Bangkok | Smile Clean Thailand",
     homeDescription:
-      "Book condo, house or office cleaning in Bangkok. Compare one-off, deep and weekly cleaning options. Equipment and supplies are included.",
+      "Book home, condo or office cleaning in Bangkok. Compare weekly, deep and move-in cleaning, see clear starting prices, and get a free quote on LINE.",
     aboutDescription: "Vetted cleaners, eco-friendly products and a 100% satisfaction guarantee — learn about Smile Clean Thailand.",
     servicesDescription: "House, condo, deep, move in/out, after-renovation, office, junk removal and air-con services in Bangkok.",
     faqDescription: "Answers about booking, equipment, service areas and free estimates for cleaning in Bangkok.",
@@ -41,10 +41,10 @@ const en = {
   },
   hero: {
     badge: "Professional Cleaning Services in Bangkok",
-    titleA: "One Stop Cleaning Services",
-    titleB: "So Fresh & So Clean... We Promise!",
+    titleA: "Cleaning Services in Bangkok",
+    titleB: "For Homes, Condos & Offices",
     subtitle:
-      "House, condo, office, move-in/out, deep cleaning & more. Vetted cleaners, eco-friendly products, 100% satisfaction guarantee.",
+      "Book one-time, weekly, deep or move-in cleaning across Bangkok. Vetted cleaners, supplies included, and a free quote on LINE.",
     ctaLine: "Book on LINE",
     ctaCall: "Call 092-286-7433",
     trust: "500+ happy customers • 1000+ cleans completed • 30+ cleaners",

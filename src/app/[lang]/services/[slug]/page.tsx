@@ -14,6 +14,7 @@ import { SERVICES } from "@/data";
 import CtaBand from "@/components/CtaBand";
 import HowItWorks from "@/components/HowItWorks";
 import GuaranteeSection from "@/components/GuaranteeSection";
+import AreasSection from "@/components/AreasSection";
 import Reveal from "@/components/Reveal";
 import ServiceImage from "@/components/ServiceImage";
 import { IconArrow, IconCalendar, IconChat, IconCheckCircle, IconPhone, IconShield, SERVICE_ICONS } from "@/components/icons";
@@ -134,9 +135,16 @@ export default async function ServiceDetail({ params }: { params: Promise<{ lang
           <aside className="lg:sticky lg:top-36 grid gap-4">
             <div className="card p-7">
               {price && (
-                <div className="mb-5 rounded-2xl bg-sky-50 p-4 border border-sky-100 flex items-baseline gap-2">
+                <div className="mb-5 rounded-2xl bg-sky-50 p-4 border border-sky-100 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                   <span className="text-xs text-slate-500 font-medium">{locale === "th" ? "เริ่มต้น" : "From"}</span>
                   <span className="text-3xl font-black text-sky-700 tracking-tight">฿{price.toLocaleString()}</span>
+                  {slug === "weekly-cleaning" && (
+                    <span className="basis-full -mt-1 text-xs leading-relaxed text-slate-600">
+                      {locale === "th"
+                        ? "ต่อครั้ง (แม่บ้าน 1 คน 3 ชั่วโมง) · เริ่มต้น ฿280/คน/ชั่วโมง"
+                        : "per visit (1 cleaner, 3 hours) · from ฿280 per cleaner per hour"}
+                    </span>
+                  )}
                 </div>
               )}
               {hasRates && (
@@ -163,7 +171,8 @@ export default async function ServiceDetail({ params }: { params: Promise<{ lang
                   <IconCalendar className="w-4 h-4" /> {dict.booking.ctaService}
                 </Link>
                 <a href={LINE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-line">
-                  <IconChat className="w-4 h-4" /> {dict.hero.ctaLine}
+                  <IconChat className="w-4 h-4" />
+                  {locale === "th" && slug === "weekly-cleaning" ? "ขอราคาแม่บ้านรายสัปดาห์ทาง LINE" : dict.hero.ctaLine}
                 </a>
                 <a href={PHONE_LINK} className="btn btn-outline">
                   <IconPhone className="w-4 h-4" /> {PHONE_DISPLAY}
@@ -180,6 +189,9 @@ export default async function ServiceDetail({ params }: { params: Promise<{ lang
         </div>
       </section>
       <RateDetails slug={slug} locale={locale} />
+      {locale === "th" && slug === "weekly-cleaning" && (
+        <AreasSection dict={dict} className="bg-slate-50 border-y border-slate-100" />
+      )}
       <section className={`section ${hasRates ? "" : "bg-slate-50 border-y border-slate-100"}`}>
         <div className="container-x grid lg:grid-cols-[0.8fr_1.2fr] gap-10 items-start">
           <SectionHeader eyebrow={t.title} title={dict.faqPage.title} />

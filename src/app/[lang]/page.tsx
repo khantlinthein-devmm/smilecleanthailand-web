@@ -7,7 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getDictionary } from "@/dictionaries";
 import { LINE_URL, PHONE_DISPLAY, PHONE_LINK, SERVICE_STARTING_PRICES, WHATSAPP_NUMBER, pageMeta, toLocale, type Locale } from "@/lib/site";
-import { SERVICES, POSTS, FAQS } from "@/data";
+import { SERVICES, postsForLocale, FAQS } from "@/data";
 import JsonLd from "@/components/JsonLd";
 import { faqSchema } from "@/lib/schema";
 import CtaBand from "@/components/CtaBand";
@@ -394,11 +394,10 @@ export default async function Home({
             }
           />
           <div className="mt-12 grid md:grid-cols-3 gap-6">
-            {[...POSTS]
-              .sort((a, b) => b.date.localeCompare(a.date))
+            {postsForLocale(locale)
+              .sort((a, b) => b.post.date.localeCompare(a.post.date))
               .slice(0, 6)
-              .map((p, i) => {
-                const t = p[locale];
+              .map(({ post: p, text: t }, i) => {
                 return (
                   <Reveal key={p.slug} delay={(i % 3) * 80}>
                     <Link

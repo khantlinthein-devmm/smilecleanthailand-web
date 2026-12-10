@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { LOCALES, SITE_URL, alternatesFor } from "@/lib/site";
+import { LOCALES, LOCALE_META, SITE_URL, alternatesFor } from "@/lib/site";
 import { SERVICES, POSTS } from "@/data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -11,12 +11,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: path === "" ? 1 : path === "/privacy" || path === "/terms" ? 0.3 : 0.8,
     })),
     ...SERVICES.map((s) => ({ path: `/services/${s.slug}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.7, images: [`${SITE_URL}${s.image}`] })),
-    ...POSTS.map((b) => ({ path: `/blog/${b.slug}`, lastModified: new Date(b.date), changeFrequency: "monthly" as const, priority: 0.6, images: [`${SITE_URL}${b.image}`] })),
   ];
-  return LOCALES.flatMap((l) =>
+  const localizedPages = LOCALES.flatMap((l) =>
     pages.map(({ path, ...rest }) => {
       const { canonical, languages } = alternatesFor(l, path);
       return { url: canonical, alternates: { languages }, ...rest };
     }),
   );
+  const localizedPosts = POSTS.flatMap((post) => {
+    const availableLocales = LOCALES.filter((locale) => Boolean(post[locale]));
+    const languages = Object.fromEntries(
+      availableLocales.map((locale) => [
+        LOCALE_META[locale].hreflang,
+        `${SITE_URL}/${locale}/blog/${post.slug}`,
+      ]),
+    );
+    return availableLocales.map((locale) => ({
+      url: `${SITE_URL}/${locale}/blog/${post.slug}`,
+      alternates: { languages },
+      lastModified: new Date(post.date),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+      images: [`${SITE_URL}${post.image}`],
+    }));
+  });
+  return [...localizedPages, ...localizedPosts];
 }
