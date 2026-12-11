@@ -23,6 +23,13 @@ import type { Metadata } from "next";
 // Services where the "details we take care of" checklist applies.
 const CHECKLIST_SERVICES = ["house-cleaning", "condo-cleaning", "deep-cleaning", "move-in-move-out", "airbnb-turnover"];
 
+const CONTEXTUAL_SERVICE_LINKS: Record<string, string[]> = {
+  "weekly-cleaning": ["house-cleaning", "condo-cleaning"],
+  "deep-cleaning": ["after-renovation", "condo-cleaning"],
+  "air-condition-services": ["house-cleaning", "condo-cleaning"],
+  "junk-removal": ["move-in-move-out", "deep-cleaning"],
+};
+
 export function generateStaticParams() {
   const out: { lang: string; slug: string }[] = [];
   for (const l of LOCALES) for (const s of SERVICES) out.push({ lang: l, slug: s.slug });
@@ -42,16 +49,41 @@ const SERVICE_META_OVERRIDES: Partial<Record<string, Record<string, { title: str
         "Get a thorough clean for kitchens, bathrooms, tile grout and hard-to-reach areas. Ideal for a first clean or after tenants move out.",
     },
     "weekly-cleaning": {
-      title: "Weekly Cleaning in Bangkok from ฿840 | Smile Clean",
+      title: "Weekly Cleaning in Bangkok from ฿280/hour | Smile Clean",
       description:
-        "Book regular cleaning for your condo, office, gym or restaurant in Bangkok. Plans start at ฿840 for a three-hour visit.",
+        "Book weekly cleaning for a Bangkok condo, office, gym or restaurant. Rates start at ฿280 per cleaner per hour, with a 3-hour minimum per visit.",
+    },
+    "junk-removal": {
+      title: "Junk Removal in Bangkok | Furniture & Clutter Pickup",
+      description:
+        "Clear unwanted furniture, household junk and clutter in Bangkok. Contact Smile Clean on LINE to discuss the items and request an estimate.",
+    },
+    "air-condition-services": {
+      title: "Air Conditioner Cleaning in Bangkok | Smile Clean",
+      description:
+        "Book air conditioner cleaning, maintenance and minor repairs in Bangkok. We take care around nearby furniture and explain any parts needed on site.",
     },
   },
   th: {
     "weekly-cleaning": {
-      title: "แม่บ้านรายสัปดาห์ กรุงเทพฯ เริ่มต้น ฿840 | Smile Clean",
+      title: "แม่บ้านรายสัปดาห์ กรุงเทพฯ ฿280/ชั่วโมง | Smile Clean",
       description:
-        "บริการแม่บ้านรายสัปดาห์สำหรับคอนโด ออฟฟิศ ฟิตเนส และร้านอาหารในกรุงเทพฯ เริ่มต้น ฿840/ครั้ง (3 ชม.) อุปกรณ์ครบ จองง่ายผ่าน LINE",
+        "บริการแม่บ้านรายสัปดาห์สำหรับคอนโด ออฟฟิศ ฟิตเนส และร้านอาหารในกรุงเทพฯ ราคาเริ่มต้น ฿280/คน/ชั่วโมง ขั้นต่ำ 3 ชั่วโมงต่อครั้ง รวมอุปกรณ์และน้ำยา",
+    },
+    "deep-cleaning": {
+      title: "Big Cleaning กรุงเทพฯ | ทำความสะอาดใหญ่ละเอียด",
+      description:
+        "บริการทำความสะอาดใหญ่ในกรุงเทพฯ เน้นห้องน้ำ ห้องครัว พื้นผิว ยาแนว และคราบฝังลึก เหมาะสำหรับการทำความสะอาดครั้งแรกหรือหลังผู้เช่าย้ายออก",
+    },
+    "air-condition-services": {
+      title: "ล้างแอร์กรุงเทพฯ พร้อมบริการซ่อม | Smile Clean Thailand",
+      description:
+        "บริการล้างแอร์ บำรุงรักษา และซ่อมแอร์เล็กน้อยในกรุงเทพฯ ดูแลเฟอร์นิเจอร์รอบข้าง พร้อมอธิบายรายการอะไหล่ก่อนเปลี่ยน",
+    },
+    "junk-removal": {
+      title: "ขนย้ายขยะและเฟอร์นิเจอร์เก่า กรุงเทพฯ | Smile Clean",
+      description:
+        "บริการขนย้ายเฟอร์นิเจอร์เก่า ของไม่ใช้ และขยะในกรุงเทพฯ ส่งรายละเอียดหรือรูปทาง LINE เพื่อสอบถามและประเมินราคา",
     },
   },
 };
@@ -131,6 +163,24 @@ export default async function ServiceDetail({ params }: { params: Promise<{ lang
                 <p key={i}>{p}</p>
               ))}
             </div>
+            {(locale === "en" || locale === "th") && CONTEXTUAL_SERVICE_LINKS[slug] && (
+              <nav aria-label={locale === "th" ? "บริการที่เกี่ยวข้อง" : "Related services"} className="mt-8 rounded-2xl border border-sky-100 bg-sky-50/70 p-5">
+                <h2 className="font-bold text-ink">{locale === "th" ? "บริการที่เกี่ยวข้อง" : "Related services"}</h2>
+                <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                  {CONTEXTUAL_SERVICE_LINKS[slug].map((relatedSlug) => {
+                    const relatedService = SERVICES.find((service) => service.slug === relatedSlug);
+                    if (!relatedService) return null;
+                    return (
+                      <li key={relatedSlug}>
+                        <Link href={`/${locale}/services/${relatedSlug}`} className="font-semibold text-sky-700 underline underline-offset-4 hover:text-sky-900">
+                          {relatedService[locale].title}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+            )}
           </div>
           <aside className="lg:sticky lg:top-36 grid gap-4">
             <div className="card p-7">

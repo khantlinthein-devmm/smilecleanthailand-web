@@ -215,14 +215,14 @@ export const SERVICES: Service[] = [
     image: "/services/junk-removal.webp",
     en: {
       title: "Junk Removal",
-      short: "Clear unwanted furniture, junk and clutter fast.",
-      body: ["We help remove junk, old furniture and clutter responsibly.", "Great combined with deep cleaning before moving or renovating."],
+      short: "Junk and old furniture removal in Bangkok, with estimates by LINE.",
+      body: ["We help clear unwanted furniture, household junk and clutter in Bangkok, and handle disposal responsibly.", "Send details or photos on LINE to discuss the items and request an estimate. Junk removal can also be booked with deep cleaning before a move or renovation."],
       features: ["Furniture removal", "Clutter clearing", "Responsible disposal"],
     },
     th: {
       title: "ขนย้ายขยะ / เคลียร์ของ",
-      short: "ขนเฟอร์นิเจอร์เก่าและขยะออกอย่างรวดเร็ว",
-      body: ["ช่วยขนของไม่ใช้ เฟอร์นิเจอร์เก่า และขยะออกอย่างรับผิดชอบ", "เหมาะทำคู่กับดีพคลีนก่อนย้ายหรือรีโนเวท"],
+      short: "บริการขนย้ายเฟอร์นิเจอร์เก่าและของไม่ใช้ในกรุงเทพฯ สอบถามราคาได้ทาง LINE",
+      body: ["ช่วยเคลียร์เฟอร์นิเจอร์เก่า ของใช้ที่ไม่ต้องการ และขยะในกรุงเทพฯ พร้อมจัดการขนย้ายอย่างรับผิดชอบ", "ส่งรายละเอียดหรือรูปทาง LINE เพื่อสอบถามและประเมินราคา สามารถจองร่วมกับบริการดีพคลีนก่อนย้ายบ้านหรือรีโนเวทได้"],
       features: ["ขนเฟอร์นิเจอร์", "เคลียร์ของรกรุงรัง", "กำจัดอย่างถูกวิธี"],
     },
     my: {
@@ -256,20 +256,17 @@ export const SERVICES: Service[] = [
     image: "/services/deep-cleaning.webp",
     en: {
       title: "Deep Cleaning",
-      short: "Intensive top-to-bottom deep clean for bathrooms & kitchens.",
+      short: "Detailed deep cleaning in Bangkok for kitchens, bathrooms and built-up grime.",
       body: [
-        "A thorough deep clean that removes dust, grime and allergens for a spotless, healthy home.",
-        "Быстро избавим от хлама — вывезем мусор и оставим помещение чистым.",
-        "快速清理杂物 —— 我们清走垃圾，让您的空间一尘不染。",
-        "Our most thorough clean — bathrooms, kitchens, surfaces, grout and hidden dirt.",
-        "Recommended for first visits, post-tenant, or seasonal refresh.",
+        "Our deep cleaning service in Bangkok focuses on kitchens, bathrooms, hard surfaces, tile grout and built-up dirt.",
+        "A detailed clean is a good choice for a first visit, after tenants move out, or when a space needs a seasonal refresh.",
       ],
       features: ["Carpet cleaning", "Hard surface cleaning", "Upholstery cleaning"],
     },
     th: {
       title: "ดีพคลีนนิ่ง",
-      short: "ทำความสะอาดใหญ่ละเอียดทั้งห้อง เน้นห้องน้ำและครัว",
-      body: ["บริการละเอียดที่สุด ทั้งห้องน้ำ ห้องครัว พื้นผิว ยาแนว และคราบฝังลึก", "แนะนำสำหรับครั้งแรก หลังผู้เช่า หรือบิ๊กคลีนประจำฤดูกาล"],
+      short: "บริการทำความสะอาดใหญ่ในกรุงเทพฯ เน้นห้องน้ำ ห้องครัว ยาแนว และคราบฝังลึก",
+      body: ["บริการดีพคลีนนิ่งในกรุงเทพฯ เน้นทำความสะอาดห้องน้ำ ห้องครัว พื้นผิวแข็ง ยาแนว และคราบสะสม", "เหมาะสำหรับการทำความสะอาดครั้งแรก หลังผู้เช่าย้ายออก หรือเมื่อพื้นที่ต้องการทำความสะอาดครั้งใหญ่"],
       features: ["ทำความสะอาดพรม", "ทำความสะอาดพื้นผิวแข็ง", "ทำความสะอาดโซฟา"],
     },
     my: {
@@ -351,7 +348,7 @@ export const SERVICES: Service[] = [
     image: "/services/house-cleaning.webp",
     en: {
       title: "Weekly Cleaning",
-      short: "Regular weekly cleaning for condos, offices, gyms and restaurants, from ฿280 per cleaner per hour.",
+      short: "Weekly cleaning for Bangkok condos, offices, gyms and restaurants, from ฿280 per cleaner per hour.",
       body: [
         "A fixed weekly visit keeps your condo, office, gym or restaurant clean without booking every time.",
         "You pay per cleaner per hour with a 3-hour minimum per visit. Book 2 cleaners together for a special package rate.",
@@ -405,21 +402,18 @@ export const SERVICES: Service[] = [
     icon: "ac",
     image: "/services/air-condition-services.webp",
     en: {
-      title: "Air Condition Services",
-      short: "AC cleaning, fixing and maintenance.",
+      title: "Air Conditioner Cleaning & Service",
+      short: "Air conditioner cleaning, maintenance and minor repairs in Bangkok.",
       body: [
-        "Expert air-conditioning service, including cleaning, maintenance and repair, so your AC runs efficiently.",
-        "Тщательная уборка офиса: удаление пыли, уход за полами и дезинфекция санузлов — чтобы рабочее место оставалось чистым и опрятным.",
-        "全面的办公室清洁，包括除尘、地面护理和卫生间消毒，让工作空间干净专业。",
-        "Aircon cleaning and fixing done carefully, keeping furniture and equipment clean.",
-        "Clear explanations, fair parts replacement on site.",
+        "Book air conditioner cleaning and maintenance in Bangkok, with minor repairs available when needed.",
+        "We work carefully around nearby furniture and equipment, explain the issue clearly, and discuss any parts replacement on site.",
       ],
       features: ["AC deep cleaning", "Minor repairs", "On-site part replacement"],
     },
     th: {
-      title: "บริการแอร์",
-      short: "ล้าง ซ่อม และบำรุงรักษาแอร์",
-      body: ["ล้างและซ่อมแอร์อย่างระมัดระวัง ดูแลเฟอร์นิเจอร์และอุปกรณ์รอบข้าง", "อธิบายชัดเจน เปลี่ยนอะไหล่หน้างานอย่างเป็นธรรม"],
+      title: "บริการล้างแอร์และซ่อมแอร์",
+      short: "ล้างแอร์ บำรุงรักษา และซ่อมแอร์เล็กน้อยในกรุงเทพฯ",
+      body: ["บริการล้างแอร์และบำรุงรักษาในกรุงเทพฯ พร้อมงานซ่อมเล็กน้อยตามอาการ", "ดูแลเฟอร์นิเจอร์และอุปกรณ์รอบข้าง อธิบายปัญหาและรายการอะไหล่ก่อนเปลี่ยน"],
       features: ["ล้างแอร์ละเอียด", "ซ่อมเล็ก", "เปลี่ยนอะไหล่หน้างาน"],
     },
     my: {

@@ -31,7 +31,7 @@ const en = {
       "Comprehensive cleaning services in Bangkok: daily maid, deep cleaning, move in/out, after renovation, office cleaning. Eco-friendly products. Free quote.",
     homeTitle: "Cleaning Services in Bangkok | Smile Clean Thailand",
     homeDescription:
-      "Book home, condo or office cleaning in Bangkok. Compare weekly, deep and move-in cleaning, see clear starting prices, and get a free quote on LINE.",
+      "Book home, condo or office cleaning in Bangkok, including weekly and deep cleaning. See starting prices and request a free quote on LINE. Equipment is included.",
     aboutDescription: "Vetted cleaners, eco-friendly products and a 100% satisfaction guarantee — learn about Smile Clean Thailand.",
     servicesDescription: "House, condo, deep, move in/out, after-renovation, office, junk removal and air-con services in Bangkok.",
     faqDescription: "Answers about booking, equipment, service areas and free estimates for cleaning in Bangkok.",
@@ -399,9 +399,9 @@ const th: Dict = {
     siteTitle: "Smile Clean Thailand บริการทำความสะอาด แม่บ้านรายวัน Big Cleaning",
     siteDescription:
       "บริการทำความสะอาดครบวงจรในกรุงเทพฯ จ้างแม่บ้านรายวัน แม่บ้านประจำ Big Cleaning ทำความสะอาดบ้าน คอนโด ออฟฟิศ ก่อนย้ายเข้า หลังรีโนเวท ประเมินราคาฟรี",
-    homeTitle: "Smile Clean Thailand บริการทำความสะอาด แม่บ้านรายวัน Big Cleaning",
+    homeTitle: "บริการทำความสะอาดบ้านและคอนโด กรุงเทพฯ | Smile Clean",
     homeDescription:
-      "บริการทำความสะอาดบ้าน คอนโด ออฟฟิศ กรุงเทพฯ จ้างแม่บ้านรายวัน แม่บ้านประจำ Big Cleaning ก่อนย้ายเข้า หลังรีโนเวท น้ำยารักษ์โลก ประเมินราคาฟรี",
+      "บริการทำความสะอาดบ้าน คอนโด และออฟฟิศในกรุงเทพฯ ทั้งแม่บ้านรายชั่วโมง ทำความสะอาดรายสัปดาห์ และ Big Cleaning พร้อมอุปกรณ์และน้ำยา ขอประเมินราคาฟรีทาง LINE",
     aboutDescription: "แม่บ้านผ่านการตรวจสอบ น้ำยารักษ์โลก รับประกันความพึงพอใจ 100% — รู้จัก Smile Clean Thailand",
     servicesDescription: "ทำความสะอาดบ้าน คอนโด ดีพคลีน ย้ายเข้า/ออก หลังรีโนเวท ออฟฟิศ ขนย้ายขยะ และบริการแอร์ในกรุงเทพฯ",
     faqDescription: "คำตอบเรื่องการจอง อุปกรณ์ พื้นที่ให้บริการ และการประเมินราคาฟรี",

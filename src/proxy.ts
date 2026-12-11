@@ -25,6 +25,7 @@ const LEGACY_SERVICE_SLUGS = new Set([
   "condo-cleaning",
   "deep-cleaning",
   "junk-removal",
+  "air-condition-services",
 ]);
 
 export function proxy(request: NextRequest) {
