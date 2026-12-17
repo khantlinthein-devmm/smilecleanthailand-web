@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { Locale } from "@/lib/site";
 import { RATE_TEXT } from "@/lib/rates";
-import { channelHref } from "@/lib/channels";
+import { channelHref, messengerHref } from "@/lib/channels";
 import {
   computeQuote,
   formatBaht,
@@ -15,7 +15,7 @@ import {
 } from "@/lib/quote";
 import { quoteUiText } from "@/lib/quoteText";
 import { trackEvent } from "@/lib/pixel";
-import { IconChat, IconSparkle, IconWhatsApp } from "./icons";
+import { IconChat, IconMessenger, IconSparkle } from "./icons";
 import Reveal from "./Reveal";
 
 const PROPERTIES: PropertyType[] = ["condo", "house", "office"];
@@ -47,7 +47,7 @@ export default function QuickQuoteEstimator({
   const isThai = lang === "th";
 
   const lineHref = channelHref("line", message, "");
-  const waHref = channelHref("whatsapp", message, "");
+  const messengerUrl = messengerHref(message);
   const trackLabel = `${focus}_${property}`;
 
   return (
@@ -148,14 +148,14 @@ export default function QuickQuoteEstimator({
                 ) : (
                   <div className="flex flex-col sm:flex-row gap-2.5">
                     <a
-                      href={waHref}
+                      href={messengerUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackEvent("quick_quote_click", "conversion", trackLabel)}
-                      className="btn flex-1 justify-center bg-[#25D366] hover:bg-[#20bd5a] text-white"
+                      className="btn flex-1 justify-center bg-[#0084FF] hover:bg-[#0073e6] text-white"
                     >
-                      <IconWhatsApp className="w-5 h-5" />
-                      {ui.ctaWhatsapp}
+                      <IconMessenger className="w-5 h-5" />
+                      {ui.ctaMessenger}
                     </a>
                     <a
                       href={lineHref}

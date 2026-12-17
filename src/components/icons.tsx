@@ -14,6 +14,13 @@ export function IconChat({ className = "w-4 h-4" }: P) {
     </svg>
   );
 }
+export function IconMessenger({ className = "w-4 h-4" }: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+      <path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.91 1.45 5.51 3.72 7.21V22l3.4-1.87c.91.25 1.87.39 2.88.39 5.52 0 10-4.14 10-9.25S17.52 2 12 2zm1 12.46-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72L13 14.46z" />
+    </svg>
+  );
+}
 export function IconCheck({ className = "w-4 h-4" }: P) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>

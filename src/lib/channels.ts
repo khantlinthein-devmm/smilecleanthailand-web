@@ -1,6 +1,6 @@
 // Ways a customer can send a booking. Each builds a link that opens the app
 // with the booking message already filled in (where the app supports it).
-import { EMAIL, LINE_ID, LINE_URL, PHONE_LINK, WHATSAPP_NUMBER } from "@/lib/site";
+import { EMAIL, FACEBOOK_PAGE_ID, LINE_ID, LINE_URL, PHONE_LINK, WHATSAPP_NUMBER } from "@/lib/site";
 
 export type ChannelId = "line" | "whatsapp" | "telegram" | "sms" | "email" | "call";
 
@@ -37,4 +37,8 @@ export function channelHref(id: ChannelId, message: string, subject: string): st
     case "call":
       return PHONE_LINK;
   }
+}
+
+export function messengerHref(message: string): string {
+  return `https://m.me/${FACEBOOK_PAGE_ID}?text=${encodeURIComponent(message)}`;
 }

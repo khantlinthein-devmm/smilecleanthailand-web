@@ -11,6 +11,8 @@ export const LINE_ID = "@smileclean";
 export const EMAIL = "smileclean.th@gmail.com";
 /** WhatsApp number in international format without "+" (the business phone). */
 export const WHATSAPP_NUMBER = "66922867433";
+/** Facebook Page ID used for Messenger m.me links. */
+export const FACEBOOK_PAGE_ID = "61590753599073";
 
 /** Starting price (THB) mapped by main service slug */
 export const SERVICE_STARTING_PRICES: Record<string, number> = {

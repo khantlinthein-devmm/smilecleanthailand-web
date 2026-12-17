@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { computeQuote, quoteMessage, hourChoices, contactMessage, type QuoteInput } from "./quote";
+import { messengerHref } from "./channels";
 
 test("condo weekly 3h = 840", () =>
   assert.deepEqual(computeQuote({ property: "condo", focus: "weekly", hours: 3 }), {
@@ -62,4 +63,8 @@ test("contactMessage includes service title when provided and generic fallback o
   assert.ok(contactMessage("th").includes("ทำความสะอาด"));
   assert.ok(contactMessage("en", "Office Cleaning").includes("Office Cleaning"));
   assert.ok(contactMessage("en").includes("your cleaning service"));
+});
+test("messengerHref builds pre-filled Messenger URL for the business page", () => {
+  const url = messengerHref("Hi, quote please");
+  assert.equal(url, "https://m.me/61590753599073?text=Hi%2C%20quote%20please");
 });
