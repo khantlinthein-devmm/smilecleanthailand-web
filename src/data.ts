@@ -1280,7 +1280,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "weekly-maid-condo-bangkok-price",
-    image: "/services/weekly-cleaning.webp",
+    image: "/services/condo-cleaning.webp",
     date: "2026-12-18",
     relatedServices: ["weekly-cleaning", "condo-cleaning"],
     th: {
