@@ -1,15 +1,17 @@
 import { PHONE_DISPLAY, PHONE_LINK, type Locale } from "@/lib/site";
-import { channelHref } from "@/lib/channels";
+import { channelHref, messengerHref } from "@/lib/channels";
 import { contactMessage } from "@/lib/quote";
 import { getDictionary } from "@/dictionaries";
-import { IconChat, IconPhone } from "./icons";
+import { IconChat, IconMessenger, IconPhone } from "./icons";
 import Reveal from "./Reveal";
 import LineQr from "./LineQr";
 import TrackedLink from "./TrackedLink";
 
 export default async function CtaBand({ lang, serviceTitle }: { lang: Locale; serviceTitle?: string }) {
   const dict = await getDictionary(lang);
-  const lineHref = channelHref("line", contactMessage(lang, serviceTitle), "");
+  const msg = contactMessage(lang, serviceTitle);
+  const lineHref = channelHref("line", msg, "");
+  const messengerUrl = messengerHref(msg);
   return (
     <section className="container-x py-16 md:py-24">
       <Reveal>
@@ -30,6 +32,16 @@ export default async function CtaBand({ lang, serviceTitle }: { lang: Locale; se
                 >
                   <IconChat className="w-5 h-5 text-line" />
                   {dict.ctaBand.button}
+                </TrackedLink>
+                <TrackedLink
+                  href={messengerUrl}
+                  action="click_messenger"
+                  category="cta_band"
+                  label={serviceTitle ?? "general"}
+                  className="btn btn-lg bg-[#0084FF] hover:bg-[#0073e6] text-white"
+                >
+                  <IconMessenger className="w-5 h-5" />
+                  Messenger
                 </TrackedLink>
                 <a href={PHONE_LINK} className="btn btn-ghost btn-lg">
                   <IconPhone className="w-4 h-4" />

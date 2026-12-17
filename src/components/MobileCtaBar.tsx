@@ -67,7 +67,7 @@ export default function MobileCtaBar({ dict, lang }: { dict: Dict; lang: Locale 
             className="flex-1 min-h-[44px] flex items-center justify-center gap-2 py-2.5 px-3 bg-[#0084FF] hover:bg-[#0073e6] text-white rounded-xl font-bold text-xs shadow-md shadow-[#0084FF]/20 active:scale-[0.98] transition-transform"
           >
             <IconMessenger className="w-4 h-4 shrink-0" />
-            <span className="truncate">Messenger Quote</span>
+            <span className="truncate">Messenger</span>
           </a>
 
           {/* Quick Call */}

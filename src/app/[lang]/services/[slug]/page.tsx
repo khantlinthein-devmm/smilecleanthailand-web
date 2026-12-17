@@ -14,7 +14,7 @@ import { SERVICES } from "@/data";
 import CtaBand from "@/components/CtaBand";
 import HowItWorks from "@/components/HowItWorks";
 import GuaranteeSection from "@/components/GuaranteeSection";
-import { channelHref } from "@/lib/channels";
+import { channelHref, messengerHref } from "@/lib/channels";
 import { contactMessage } from "@/lib/quote";
 import TrackedLink from "@/components/TrackedLink";
 import AreasSection from "@/components/AreasSection";
@@ -22,7 +22,7 @@ import QuickQuoteEstimator from "@/components/QuickQuoteEstimator";
 import B2BTrust from "@/components/B2BTrust";
 import Reveal from "@/components/Reveal";
 import ServiceImage from "@/components/ServiceImage";
-import { IconArrow, IconCalendar, IconChat, IconCheckCircle, IconPhone, IconShield, SERVICE_ICONS } from "@/components/icons";
+import { IconArrow, IconCalendar, IconChat, IconCheckCircle, IconMessenger, IconPhone, IconShield, SERVICE_ICONS } from "@/components/icons";
 import type { Metadata } from "next";
 
 // Services where the "details we take care of" checklist applies.
@@ -271,6 +271,16 @@ export default async function ServiceDetail({ params }: { params: Promise<{ lang
                 >
                   <IconChat className="w-4 h-4" />
                   {locale === "th" && slug === "weekly-cleaning" ? "ขอราคาแม่บ้านรายสัปดาห์ทาง LINE" : dict.hero.ctaLine}
+                </TrackedLink>
+                <TrackedLink
+                  href={messengerHref(contactMessage(locale, t.title))}
+                  action="click_messenger"
+                  category="service_sidebar"
+                  label={slug}
+                  className="btn bg-[#0084FF] hover:bg-[#0073e6] text-white"
+                >
+                  <IconMessenger className="w-4 h-4" />
+                  Messenger
                 </TrackedLink>
                 <a href={PHONE_LINK} className="btn btn-outline">
                   <IconPhone className="w-4 h-4" /> {PHONE_DISPLAY}
