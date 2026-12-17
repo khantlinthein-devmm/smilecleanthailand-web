@@ -15,6 +15,7 @@ declare global {
 const CONTACT_ACTIONS = new Set([
   "click_line",
   "click_whatsapp",
+  "click_messenger",
   "click_call",
   "booking_chat_click",
   "quick_quote_click",

@@ -1,17 +1,17 @@
 "use client";
 
 import { PHONE_LINK, type Locale } from "@/lib/site";
-import { channelHref } from "@/lib/channels";
+import { channelHref, messengerHref } from "@/lib/channels";
 import { contactMessage } from "@/lib/quote";
 import type { Dict } from "@/dictionaries";
-import { IconChat, IconPhone, IconWhatsApp } from "./icons";
+import { IconChat, IconMessenger, IconPhone } from "./icons";
 import { trackEvent } from "./Analytics";
 
-/** Smart adaptive LINE / WhatsApp / Call sticky bar shown on phones only. */
+/** Smart adaptive LINE / Messenger / Call sticky bar shown on phones only. */
 export default function MobileCtaBar({ dict, lang }: { dict: Dict; lang: Locale }) {
   const msg = contactMessage(lang);
   const lineUrl = channelHref("line", msg, "");
-  const waUrl = channelHref("whatsapp", msg, "");
+  const messengerUrl = messengerHref(msg);
   const isThai = lang === "th";
 
   return (
@@ -44,30 +44,30 @@ export default function MobileCtaBar({ dict, lang }: { dict: Dict; lang: Locale 
             <span>โทรด่วน</span>
           </a>
 
-          {/* WhatsApp icon */}
+          {/* Messenger icon */}
           <a
-            href={waUrl}
+            href={messengerUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="WhatsApp"
-            onClick={() => trackEvent("click_whatsapp", "mobile_bar", "WhatsApp")}
-            className="w-10 h-10 flex items-center justify-center bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-xl shrink-0 shadow-sm active:scale-[0.98] transition-transform"
+            aria-label="Messenger"
+            onClick={() => trackEvent("click_messenger", "mobile_bar", "Messenger")}
+            className="w-10 h-10 flex items-center justify-center bg-[#0084FF] hover:bg-[#0073e6] text-white rounded-xl shrink-0 shadow-sm active:scale-[0.98] transition-transform"
           >
-            <IconWhatsApp className="w-5 h-5" />
+            <IconMessenger className="w-5 h-5" />
           </a>
         </>
       ) : (
         <>
-          {/* Primary Action for Expat/International customers: WhatsApp */}
+          {/* Primary Action for Expat/International customers: Messenger */}
           <a
-            href={waUrl}
+            href={messengerUrl}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent("click_whatsapp", "mobile_bar", "WhatsApp")}
-            className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-xl font-bold text-xs shadow-md shadow-[#25D366]/20 active:scale-[0.98] transition-transform"
+            onClick={() => trackEvent("click_messenger", "mobile_bar", "Messenger")}
+            className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 bg-[#0084FF] hover:bg-[#0073e6] text-white rounded-xl font-bold text-xs shadow-md shadow-[#0084FF]/20 active:scale-[0.98] transition-transform"
           >
-            <IconWhatsApp className="w-4 h-4 shrink-0" />
-            <span className="truncate">WhatsApp Instant Quote</span>
+            <IconMessenger className="w-4 h-4 shrink-0" />
+            <span className="truncate">Messenger Instant Quote</span>
           </a>
 
           {/* Quick Call */}

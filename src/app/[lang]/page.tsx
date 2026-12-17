@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getDictionary } from "@/dictionaries";
-import { LINE_URL, PHONE_DISPLAY, PHONE_LINK, SERVICE_STARTING_PRICES, WHATSAPP_NUMBER, pageMeta, toLocale, type Locale } from "@/lib/site";
+import { LINE_URL, MESSENGER_URL, PHONE_DISPLAY, PHONE_LINK, SERVICE_STARTING_PRICES, pageMeta, toLocale, type Locale } from "@/lib/site";
 import { SERVICES, postsForLocale, FAQS } from "@/data";
 import JsonLd from "@/components/JsonLd";
 import { faqSchema } from "@/lib/schema";
@@ -32,7 +32,7 @@ import {
   IconPhone,
   IconShield,
   IconStar,
-  IconWhatsApp,
+  IconMessenger,
   SERVICE_ICONS,
 } from "@/components/icons";
 
@@ -144,14 +144,14 @@ export default async function Home({
               {/* SECONDARY ROW (PERFECTLY EQUAL DUAL BUTTONS) */}
               <div className="grid grid-cols-2 gap-3">
                 <a
-                  href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                  href={MESSENGER_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="WhatsApp"
+                  aria-label="Messenger"
                   className="h-12 bg-white/10 hover:bg-white/20 text-white rounded-xl border border-white/20 hover:border-white/40 backdrop-blur-md shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 flex items-center justify-center gap-2.5 font-bold text-sm"
                 >
-                  <IconWhatsApp className="w-4 h-4 text-emerald-300" />
-                  <span>WhatsApp</span>
+                  <IconMessenger className="w-4 h-4 text-sky-200" />
+                  <span>Messenger</span>
                 </a>
 
                 <a
