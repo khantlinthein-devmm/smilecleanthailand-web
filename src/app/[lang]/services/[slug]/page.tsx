@@ -19,6 +19,7 @@ import { contactMessage } from "@/lib/quote";
 import TrackedLink from "@/components/TrackedLink";
 import AreasSection from "@/components/AreasSection";
 import QuickQuoteEstimator from "@/components/QuickQuoteEstimator";
+import B2BTrust from "@/components/B2BTrust";
 import Reveal from "@/components/Reveal";
 import ServiceImage from "@/components/ServiceImage";
 import { IconArrow, IconCalendar, IconChat, IconCheckCircle, IconPhone, IconShield, SERVICE_ICONS } from "@/components/icons";
@@ -57,6 +58,11 @@ const SERVICE_META_OVERRIDES: Partial<Record<string, Record<string, { title: str
       description:
         "Book weekly cleaning for a Bangkok condo, office, gym or restaurant. Rates start at ฿280 per cleaner per hour, with a 3-hour minimum per visit.",
     },
+    "office-cleaning": {
+      title: "Office Cleaning in Bangkok from ฿1,500 | Smile Clean",
+      description:
+        "Reliable weekly and monthly office cleaning in Bangkok. Official quotations, receipts & tax invoices available. Message on LINE or WhatsApp.",
+    },
     "junk-removal": {
       title: "Junk Removal in Bangkok | Furniture & Clutter Pickup",
       description:
@@ -70,24 +76,49 @@ const SERVICE_META_OVERRIDES: Partial<Record<string, Record<string, { title: str
   },
   th: {
     "weekly-cleaning": {
-      title: "แม่บ้านรายสัปดาห์ กรุงเทพฯ ฿280/ชั่วโมง | Smile Clean",
+      title: "แม่บ้านรายสัปดาห์ คอนโด ออฟฟิศ กรุงเทพฯ ฿280/ชม. | Smile Clean",
       description:
-        "บริการแม่บ้านรายสัปดาห์สำหรับคอนโด ออฟฟิศ ฟิตเนส และร้านอาหารในกรุงเทพฯ ราคาเริ่มต้น ฿280/คน/ชั่วโมง ขั้นต่ำ 3 ชั่วโมงต่อครั้ง รวมอุปกรณ์และน้ำยา",
+        "บริการแม่บ้านรายสัปดาห์สำหรับคอนโดและออฟฟิศในกรุงเทพฯ เริ่มต้น ฿280/ชม. ขั้นต่ำ 3 ชม. (฿840) รวมอุปกรณ์และน้ำยา ออกใบกำกับภาษีได้ จองผ่าน LINE",
+    },
+    "condo-cleaning": {
+      title: "ทำความสะอาดคอนโด กรุงเทพฯ เริ่มต้น ฿1,000 | Smile Clean",
+      description:
+        "บริการทำความสะอาดคอนโดในกรุงเทพฯ ทั้งรายครั้งและรายสัปดาห์ พื้นที่ 25–50 ตร.ม. เริ่มต้น ฿1,000 รวมอุปกรณ์และน้ำยา จองผ่าน LINE",
+    },
+    "office-cleaning": {
+      title: "รับทำความสะอาดออฟฟิศ สำนักงาน กรุงเทพฯ | Smile Clean",
+      description:
+        "บริการทำความสะอาดออฟฟิศและสำนักงานในกรุงเทพฯ รายสัปดาห์และรายเดือน เริ่มต้น ฿1,500 ออกใบเสนอราคาและใบกำกับภาษีได้ จองผ่าน LINE",
+    },
+    "house-cleaning": {
+      title: "ทำความสะอาดบ้าน กรุงเทพฯ เริ่มต้น ฿1,100 | Smile Clean",
+      description:
+        "บริการทำความสะอาดบ้านในกรุงเทพฯ โดยทีมงานมืออาชีพ พร้อมอุปกรณ์และน้ำยาครบชุด ประเมินราคาฟรี จองผ่าน LINE",
+    },
+    "move-in-move-out": {
+      title: "ทำความสะอาดก่อนย้ายเข้า-ย้ายออก กรุงเทพฯ | Smile Clean",
+      description:
+        "บริการทำความสะอาดคอนโดและบ้านก่อนย้ายเข้า-ย้ายออกในกรุงเทพฯ เริ่มต้น ฿1,400 เก็บงานละเอียดพร้อมส่งมอบห้อง จองผ่าน LINE",
+    },
+    "after-renovation": {
+      title: "ทำความสะอาดหลังรีโนเวท เก็บฝุ่นปูน กรุงเทพฯ | Smile Clean",
+      description:
+        "บริการทำความสะอาดหลังรีโนเวทและก่อสร้างในกรุงเทพฯ เริ่มต้น ฿2,000 ขจัดฝุ่นปูน คราบสี และยาแนว จองผ่าน LINE",
     },
     "deep-cleaning": {
       title: "Big Cleaning กรุงเทพฯ | ทำความสะอาดใหญ่ละเอียด",
       description:
-        "บริการทำความสะอาดใหญ่ในกรุงเทพฯ เน้นห้องน้ำ ห้องครัว พื้นผิว ยาแนว และคราบฝังลึก เหมาะสำหรับการทำความสะอาดครั้งแรกหรือหลังผู้เช่าย้ายออก",
+        "บริการทำความสะอาดใหญ่ในกรุงเทพฯ เน้นห้องน้ำ ห้องครัว พื้นผิว ยาแนว และคราบฝังลึก เริ่มต้น ฿1,300 จองผ่าน LINE",
     },
     "air-condition-services": {
       title: "ล้างแอร์กรุงเทพฯ พร้อมบริการซ่อม | Smile Clean Thailand",
       description:
-        "บริการล้างแอร์ บำรุงรักษา และซ่อมแอร์เล็กน้อยในกรุงเทพฯ ดูแลเฟอร์นิเจอร์รอบข้าง พร้อมอธิบายรายการอะไหล่ก่อนเปลี่ยน",
+        "บริการล้างแอร์ บำรุงรักษา และซ่อมแอร์เล็กน้อยในกรุงเทพฯ เริ่มต้น ฿800 ดูแลเฟอร์นิเจอร์รอบข้าง จองผ่าน LINE",
     },
     "junk-removal": {
       title: "ขนย้ายขยะและเฟอร์นิเจอร์เก่า กรุงเทพฯ | Smile Clean",
       description:
-        "บริการขนย้ายเฟอร์นิเจอร์เก่า ของไม่ใช้ และขยะในกรุงเทพฯ ส่งรายละเอียดหรือรูปทาง LINE เพื่อสอบถามและประเมินราคา",
+        "บริการขนย้ายเฟอร์นิเจอร์เก่า ของไม่ใช้ และขยะในกรุงเทพฯ เริ่มต้น ฿1,500 ส่งรายละเอียดหรือรูปทาง LINE เพื่อประเมินราคา",
     },
   },
 };
@@ -256,6 +287,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ lang
         </div>
       </section>
       <RateDetails slug={slug} locale={locale} />
+      {(slug === "weekly-cleaning" || slug === "office-cleaning") && <B2BTrust lang={locale} />}
       {locale === "th" && slug === "weekly-cleaning" && (
         <AreasSection dict={dict} className="bg-slate-50 border-y border-slate-100" />
       )}
