@@ -21,6 +21,16 @@ export function IconMessenger({ className = "w-4 h-4" }: P) {
     </svg>
   );
 }
+export function IconLineBadge({ className = "w-6 h-6" }: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+      <path d="M12 2.5C6.48 2.5 2 6.18 2 10.72c0 4.06 3.56 7.45 8.37 8.1.33.07.77.22.88.5.1.25.07.65.03.9l-.14.86c-.04.26-.2 1.01.88.55 1.08-.46 5.83-3.43 7.95-5.87 1.47-1.62 2.03-3.25 2.03-5.04C22 6.18 17.52 2.5 12 2.5z" />
+      <text x="12" y="12.7" textAnchor="middle" fill="#06C755" fontSize="5.6" fontWeight="800" fontFamily="system-ui, sans-serif">
+        LINE
+      </text>
+    </svg>
+  );
+}
 export function IconCheck({ className = "w-4 h-4" }: P) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
