@@ -1,6 +1,6 @@
 // Ways a customer can send a booking. Each builds a link that opens the app
 // with the booking message already filled in (where the app supports it).
-import { EMAIL, FACEBOOK_PAGE_ID, LINE_ID, LINE_URL, PHONE_LINK, WHATSAPP_NUMBER } from "@/lib/site";
+import { EMAIL, FACEBOOK_PAGE_ID, LINE_URL, PHONE_LINK, WHATSAPP_NUMBER } from "@/lib/site";
 
 export type ChannelId = "line" | "whatsapp" | "telegram" | "sms" | "email" | "call";
 
@@ -22,8 +22,8 @@ export function channelHref(id: ChannelId, message: string, subject: string): st
   const text = encodeURIComponent(message);
   switch (id) {
     case "line":
-      // Opens a chat with the official account and pre-fills the message.
-      return LINE_ID ? `https://line.me/R/oaMessage/${encodeURIComponent(LINE_ID)}/?${text}` : LINE_URL;
+      // Use the official lin.ee short link so desktop and in-app browsers open the OA/QR instead of LINE's download page.
+      return LINE_URL;
     case "whatsapp":
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
     case "telegram":

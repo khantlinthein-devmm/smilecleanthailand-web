@@ -13,6 +13,7 @@ export type QuoteUiText = {
   approxPrefix: string;
   perVisitSuffix: string;
   ctaLine: string;
+  ctaLineCopied: string;
   ctaMessenger: string;
   ctaLineSecondary: string;
 };
@@ -30,6 +31,7 @@ const EN: QuoteUiText = {
   approxPrefix: "Approx. ",
   perVisitSuffix: " / visit",
   ctaLine: "Send quote on LINE",
+  ctaLineCopied: "Quote copied — paste in LINE chat",
   ctaMessenger: "Send this quote on Messenger",
   ctaLineSecondary: "LINE",
 };
@@ -47,6 +49,7 @@ const TH: QuoteUiText = {
   approxPrefix: "ประมาณ ",
   perVisitSuffix: " / ครั้ง",
   ctaLine: "ส่งรายละเอียดเข้า LINE เพื่อจองคิว",
+  ctaLineCopied: "คัดลอกข้อความสรุปแล้ว กดวางส่งใน LINE ได้เลย",
   ctaMessenger: "ส่งราคาเข้า Messenger",
   ctaLineSecondary: "LINE",
 };

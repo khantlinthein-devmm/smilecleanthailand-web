@@ -35,6 +35,7 @@ export default function QuickQuoteEstimator({
   const [property, setProperty] = useState<PropertyType>(defaultProperty);
   const [focus, setFocus] = useState<ServiceFocus>(defaultFocus);
   const [hours, setHours] = useState<number>(3);
+  const [copied, setCopied] = useState(false);
 
   const ui = quoteUiText(lang);
   const labels = quoteLabels(lang);
@@ -49,6 +50,12 @@ export default function QuickQuoteEstimator({
   const lineHref = channelHref("line", message, "");
   const messengerUrl = messengerHref(message);
   const trackLabel = `${focus}_${property}`;
+  const handleLineClick = () => {
+    trackEvent("quick_quote_click", "conversion", trackLabel);
+    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(message).then(() => setCopied(true)).catch(() => {});
+    }
+  };
 
   return (
     <section className="container-x py-10 md:py-14">
@@ -139,7 +146,7 @@ export default function QuickQuoteEstimator({
                     href={lineHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => trackEvent("quick_quote_click", "conversion", trackLabel)}
+                    onClick={handleLineClick}
                     className="btn btn-line w-full justify-center"
                   >
                     <IconChat className="w-5 h-5" />
@@ -161,13 +168,16 @@ export default function QuickQuoteEstimator({
                       href={lineHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={() => trackEvent("quick_quote_click", "conversion", trackLabel)}
+                      onClick={handleLineClick}
                       className="btn btn-line justify-center"
                     >
                       <IconChat className="w-5 h-5" />
                       {ui.ctaLineSecondary}
                     </a>
                   </div>
+                )}
+                {copied && (
+                  <p className="text-xs font-medium text-emerald-700 text-center">{ui.ctaLineCopied}</p>
                 )}
               </div>
             </div>

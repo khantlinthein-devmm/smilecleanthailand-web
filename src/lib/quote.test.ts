@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { computeQuote, quoteMessage, hourChoices, contactMessage, type QuoteInput } from "./quote";
-import { messengerHref } from "./channels";
+import { channelHref, messengerHref } from "./channels";
+import { LINE_URL } from "./site";
 
 test("condo weekly 3h = 840", () =>
   assert.deepEqual(computeQuote({ property: "condo", focus: "weekly", hours: 3 }), {
@@ -67,4 +68,7 @@ test("contactMessage includes service title when provided and generic fallback o
 test("messengerHref builds pre-filled Messenger URL for the business page", () => {
   const url = messengerHref("Hi, quote please");
   assert.equal(url, "https://m.me/61590753599073?text=Hi%2C%20quote%20please");
+});
+test("channelHref line returns official lin.ee short link (avoids desktop download redirect)", () => {
+  assert.equal(channelHref("line", "สวัสดี", ""), LINE_URL);
 });
