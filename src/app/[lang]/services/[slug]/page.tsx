@@ -289,7 +289,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ lang
       <RateDetails slug={slug} locale={locale} />
       {(slug === "weekly-cleaning" || slug === "office-cleaning") && <B2BTrust lang={locale} />}
       {locale === "th" && slug === "weekly-cleaning" && (
-        <AreasSection dict={dict} className="bg-slate-50 border-y border-slate-100" />
+        <AreasSection dict={dict} lang={locale} className="bg-slate-50 border-y border-slate-100" />
       )}
       <section className={`section ${hasRates ? "" : "bg-slate-50 border-y border-slate-100"}`}>
         <div className="container-x grid lg:grid-cols-[0.8fr_1.2fr] gap-10 items-start">

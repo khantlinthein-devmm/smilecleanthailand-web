@@ -381,7 +381,7 @@ export default async function Home({
 
       <GuaranteeSection dict={dict} />
 
-      <AreasSection dict={dict} className="bg-slate-50 border-b border-slate-100" />
+      <AreasSection dict={dict} lang={locale} className="bg-slate-50 border-b border-slate-100" />
 
       {/* BLOG */}
       <section className="section">
