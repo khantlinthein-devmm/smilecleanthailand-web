@@ -143,51 +143,51 @@ export default function QuickQuoteEstimator({
               <div className="mt-2 text-3xl md:text-4xl font-black text-sky-700 tracking-tight">{priceText}</div>
               <p className="mt-3 text-xs leading-relaxed text-slate-500">{note}</p>
 
-              <div className="mt-6 grid gap-2.5">
+              <div className="mt-6 grid gap-2.5 min-w-0 w-full">
                 {isThai ? (
-                  <div className="grid gap-2.5">
+                  <div className="grid gap-2.5 min-w-0 w-full">
                     <a
                       href={lineHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={handleLineClick}
-                      className="btn btn-line w-full justify-center min-h-[44px]"
+                      className="btn btn-line w-full max-w-full justify-center min-h-[44px] !whitespace-normal text-center text-sm sm:text-[0.9375rem] !px-3 sm:!px-5"
                     >
-                      <IconChat className="w-5 h-5" />
-                      {ui.ctaLine}
+                      <IconChat className="w-5 h-5 shrink-0" />
+                      <span>{ui.ctaLine}</span>
                     </a>
                     <a
                       href={messengerUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackEvent("quick_quote_click", "conversion", trackLabel)}
-                      className="btn w-full justify-center min-h-[44px] bg-[#0084FF] hover:bg-[#0073e6] text-white"
+                      className="btn w-full max-w-full justify-center min-h-[44px] !whitespace-normal text-center text-sm sm:text-[0.9375rem] !px-3 sm:!px-5 bg-[#0084FF] hover:bg-[#0073e6] text-white"
                     >
-                      <IconMessenger className="w-5 h-5" />
-                      {ui.ctaMessenger}
+                      <IconMessenger className="w-5 h-5 shrink-0" />
+                      <span>{ui.ctaMessenger}</span>
                     </a>
                   </div>
                 ) : (
-                  <div className="flex flex-col sm:flex-row gap-2.5">
+                  <div className="flex flex-col sm:flex-row gap-2.5 min-w-0 w-full">
                     <a
                       href={messengerUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackEvent("quick_quote_click", "conversion", trackLabel)}
-                      className="btn flex-1 justify-center bg-[#0084FF] hover:bg-[#0073e6] text-white"
+                      className="btn w-full sm:flex-1 max-w-full justify-center min-h-[44px] !whitespace-normal text-center text-sm sm:text-[0.9375rem] !px-3 sm:!px-5 bg-[#0084FF] hover:bg-[#0073e6] text-white"
                     >
-                      <IconMessenger className="w-5 h-5" />
-                      {ui.ctaMessenger}
+                      <IconMessenger className="w-5 h-5 shrink-0" />
+                      <span>{ui.ctaMessenger}</span>
                     </a>
                     <a
                       href={lineHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={handleLineClick}
-                      className="btn btn-line justify-center"
+                      className="btn btn-line w-full sm:w-auto max-w-full justify-center min-h-[44px] !whitespace-normal text-center text-sm sm:text-[0.9375rem] !px-3 sm:!px-5"
                     >
-                      <IconChat className="w-5 h-5" />
-                      {ui.ctaLineSecondary}
+                      <IconChat className="w-5 h-5 shrink-0" />
+                      <span>{ui.ctaLineSecondary}</span>
                     </a>
                   </div>
                 )}
