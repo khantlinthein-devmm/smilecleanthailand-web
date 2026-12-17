@@ -19,7 +19,7 @@ export default function Header({ lang, dict }: { lang: Locale; dict: Dict }) {
   ];
   return (
     <header className="site-header sticky top-0 z-50 bg-white/95 backdrop-blur-xl border-b border-slate-200/80">
-      <div className="site-topbar bg-brand-deep text-white/90 text-xs">
+      <div className="site-topbar hidden md:block bg-brand-deep text-white/90 text-xs">
         <div className="container-x py-2 flex items-center justify-between gap-4">
           <div className="flex items-center gap-5 min-w-0">
             <span className="hidden sm:inline-flex items-center gap-1.5 truncate">
@@ -37,7 +37,7 @@ export default function Header({ lang, dict }: { lang: Locale; dict: Dict }) {
           </a>
         </div>
       </div>
-      <div className="site-headrow container-x h-[4.5rem] flex items-center justify-between gap-4">
+      <div className="site-headrow container-x h-16 md:h-[4.5rem] flex items-center justify-between gap-3 md:gap-4">
         <Link href={base} className="flex items-center gap-3 shrink-0">
           <Image
             src="/logo.png"
@@ -53,15 +53,15 @@ export default function Header({ lang, dict }: { lang: Locale; dict: Dict }) {
           </span>
         </Link>
         <NavLinks links={links} base={base} variant="desktop" />
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <LanguageSwitcher lang={lang} label={dict.nav.language} />
           <Link href={`${base}/booking`} className="btn btn-primary btn-sm hidden sm:inline-flex">
             <IconCalendar className="w-4 h-4" />
             {dict.booking.nav}
           </Link>
+          <NavLinks links={links} base={base} variant="mobile" bookingLabel={dict.booking.nav} lineLabel={dict.mobileBar.line} />
         </div>
       </div>
-      <NavLinks links={links} base={base} variant="mobile" />
     </header>
   );
 }

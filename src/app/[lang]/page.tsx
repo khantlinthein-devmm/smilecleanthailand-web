@@ -113,7 +113,7 @@ export default async function Home({
         <div aria-hidden className="depth-back absolute -inset-4 bg-grid [mask-image:linear-gradient(to_bottom,black_40%,transparent)]" />
         <Bubbles3D className="depth-mid absolute inset-0" count={14} />
         <div aria-hidden className="absolute -top-48 -left-40 w-[40rem] h-[40rem] rounded-full bg-white/10 blur-3xl" />
-        <div className="relative container-x pt-14 pb-28 md:pt-20 md:pb-36 grid lg:grid-cols-[1.05fr_0.95fr] gap-14 items-center">
+        <div className="relative container-x pt-8 pb-20 md:pt-20 md:pb-36 grid lg:grid-cols-[1.05fr_0.95fr] gap-8 lg:gap-14 items-center">
           <div className="animate-fade-up">
             <span className="inline-flex items-center gap-2 text-xs font-semibold text-white bg-white/15 border border-white/25 rounded-full px-3.5 py-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />

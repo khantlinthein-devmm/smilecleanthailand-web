@@ -73,13 +73,14 @@ export default function QuickQuoteEstimator({
               <div className="mt-6 grid gap-5">
                 <div>
                   <div className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">{ui.propertyLabel}</div>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="grid grid-cols-3 gap-2">
                     {PROPERTIES.map((p) => (
                       <button
                         key={p}
                         type="button"
+                        aria-pressed={property === p}
                         onClick={() => setProperty(p)}
-                        className={`px-4 py-2 rounded-xl text-sm font-semibold border transition cursor-pointer ${
+                        className={`min-h-[44px] px-2 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer text-center ${
                           property === p
                             ? "bg-sky-600 text-white border-sky-600 shadow-sm"
                             : "bg-white text-ink border-slate-200 hover:border-sky-300"
@@ -93,13 +94,14 @@ export default function QuickQuoteEstimator({
 
                 <div>
                   <div className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">{ui.focusLabel}</div>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="grid grid-cols-3 gap-2">
                     {FOCUSES.map((f) => (
                       <button
                         key={f}
                         type="button"
+                        aria-pressed={focus === f}
                         onClick={() => setFocus(f)}
-                        className={`px-4 py-2 rounded-xl text-sm font-semibold border transition cursor-pointer ${
+                        className={`min-h-[44px] px-2 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer text-center ${
                           focus === f
                             ? "bg-sky-600 text-white border-sky-600 shadow-sm"
                             : "bg-white text-ink border-slate-200 hover:border-sky-300"
@@ -114,13 +116,14 @@ export default function QuickQuoteEstimator({
                 {hoursList.length > 0 && (
                   <div>
                     <div className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">{ui.hoursLabel}</div>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="grid grid-cols-4 gap-2">
                       {hoursList.map((h) => (
                         <button
                           key={h}
                           type="button"
+                          aria-pressed={hours === h}
                           onClick={() => setHours(h)}
-                          className={`px-4 py-2 rounded-xl text-sm font-semibold border transition cursor-pointer ${
+                          className={`min-h-[44px] px-2 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer text-center ${
                             hours === h
                               ? "bg-sky-600 text-white border-sky-600 shadow-sm"
                               : "bg-white text-ink border-slate-200 hover:border-sky-300"

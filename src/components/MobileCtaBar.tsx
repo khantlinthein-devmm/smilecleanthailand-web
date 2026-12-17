@@ -17,7 +17,7 @@ export default function MobileCtaBar({ dict, lang }: { dict: Dict; lang: Locale 
   return (
     <nav
       aria-label="Quick contact"
-      className="md:hidden fixed inset-x-0 bottom-0 z-50 px-3 py-2 bg-white/95 backdrop-blur-xl border-t border-slate-200/90 shadow-[0_-8px_24px_rgba(2,132,199,0.14)] flex items-center gap-2"
+      className="md:hidden fixed inset-x-0 bottom-0 z-50 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] bg-white/95 backdrop-blur-xl border-t border-slate-200/90 shadow-[0_-8px_24px_rgba(2,132,199,0.14)] flex items-center gap-2"
     >
       {isThai ? (
         <>
@@ -27,10 +27,10 @@ export default function MobileCtaBar({ dict, lang }: { dict: Dict; lang: Locale 
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent("click_line", "mobile_bar", "LINE Chat")}
-            className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 bg-[#06C755] hover:bg-[#05b34c] text-white rounded-xl font-bold text-xs shadow-md shadow-[#06C755]/20 active:scale-[0.98] transition-transform"
+            className="flex-1 min-h-[44px] flex items-center justify-center gap-2 py-2.5 px-3 bg-[#06C755] hover:bg-[#05b34c] text-white rounded-xl font-bold text-xs shadow-md shadow-[#06C755]/20 active:scale-[0.98] transition-transform"
           >
             <IconChat className="w-4 h-4 shrink-0" />
-            <span className="truncate">แชท LINE ประเมินราคาฟรี</span>
+            <span className="truncate">แชท LINE ประเมินราคา</span>
           </a>
 
           {/* Quick Call */}
@@ -38,7 +38,7 @@ export default function MobileCtaBar({ dict, lang }: { dict: Dict; lang: Locale 
             href={PHONE_LINK}
             aria-label="โทรด่วน"
             onClick={() => trackEvent("click_call", "mobile_bar", "Phone Call")}
-            className="flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold text-xs shrink-0 active:scale-[0.98] transition-transform"
+            className="min-h-[44px] flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold text-xs shrink-0 active:scale-[0.98] transition-transform"
           >
             <IconPhone className="w-3.5 h-3.5" />
             <span>โทรด่วน</span>
@@ -51,7 +51,7 @@ export default function MobileCtaBar({ dict, lang }: { dict: Dict; lang: Locale 
             rel="noopener noreferrer"
             aria-label="Messenger"
             onClick={() => trackEvent("click_messenger", "mobile_bar", "Messenger")}
-            className="w-10 h-10 flex items-center justify-center bg-[#0084FF] hover:bg-[#0073e6] text-white rounded-xl shrink-0 shadow-sm active:scale-[0.98] transition-transform"
+            className="w-11 h-11 flex items-center justify-center bg-[#0084FF] hover:bg-[#0073e6] text-white rounded-xl shrink-0 shadow-sm active:scale-[0.98] transition-transform"
           >
             <IconMessenger className="w-5 h-5" />
           </a>
@@ -64,10 +64,10 @@ export default function MobileCtaBar({ dict, lang }: { dict: Dict; lang: Locale 
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent("click_messenger", "mobile_bar", "Messenger")}
-            className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 bg-[#0084FF] hover:bg-[#0073e6] text-white rounded-xl font-bold text-xs shadow-md shadow-[#0084FF]/20 active:scale-[0.98] transition-transform"
+            className="flex-1 min-h-[44px] flex items-center justify-center gap-2 py-2.5 px-3 bg-[#0084FF] hover:bg-[#0073e6] text-white rounded-xl font-bold text-xs shadow-md shadow-[#0084FF]/20 active:scale-[0.98] transition-transform"
           >
             <IconMessenger className="w-4 h-4 shrink-0" />
-            <span className="truncate">Messenger Instant Quote</span>
+            <span className="truncate">Messenger Quote</span>
           </a>
 
           {/* Quick Call */}
@@ -75,7 +75,7 @@ export default function MobileCtaBar({ dict, lang }: { dict: Dict; lang: Locale 
             href={PHONE_LINK}
             aria-label={dict.mobileBar.call}
             onClick={() => trackEvent("click_call", "mobile_bar", "Phone Call")}
-            className="flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold text-xs shrink-0 active:scale-[0.98] transition-transform"
+            className="min-h-[44px] flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold text-xs shrink-0 active:scale-[0.98] transition-transform"
           >
             <IconPhone className="w-3.5 h-3.5" />
             <span>{dict.mobileBar.call}</span>
@@ -88,7 +88,7 @@ export default function MobileCtaBar({ dict, lang }: { dict: Dict; lang: Locale 
             rel="noopener noreferrer"
             aria-label={dict.mobileBar.line}
             onClick={() => trackEvent("click_line", "mobile_bar", "LINE Chat")}
-            className="w-10 h-10 flex items-center justify-center bg-[#06C755] hover:bg-[#05b34c] text-white rounded-xl shrink-0 shadow-sm active:scale-[0.98] transition-transform"
+            className="w-11 h-11 flex items-center justify-center bg-[#06C755] hover:bg-[#05b34c] text-white rounded-xl shrink-0 shadow-sm active:scale-[0.98] transition-transform"
           >
             <IconChat className="w-5 h-5" />
           </a>
