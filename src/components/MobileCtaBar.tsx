@@ -4,13 +4,12 @@ import type { Locale } from "@/lib/site";
 import { channelHref, messengerHref } from "@/lib/channels";
 import { contactMessage } from "@/lib/quote";
 import type { Dict } from "@/dictionaries";
-import { IconLineBadge, IconMessenger, IconWhatsApp } from "./icons";
+import { IconLineBadge, IconMessenger } from "./icons";
 import { trackEvent } from "./Analytics";
 
-/** Floating circular quick-chat buttons (WhatsApp, Messenger, LINE) at bottom-right. */
+/** Floating circular quick-chat buttons (Messenger, LINE) at bottom-right. */
 export default function MobileCtaBar({ dict, lang }: { dict: Dict; lang: Locale }) {
   const msg = contactMessage(lang);
-  const waUrl = channelHref("whatsapp", msg, "");
   const messengerUrl = messengerHref(msg);
   const lineUrl = channelHref("line", msg, "");
 
@@ -19,16 +18,6 @@ export default function MobileCtaBar({ dict, lang }: { dict: Dict; lang: Locale 
       aria-label="Quick contact"
       className="fixed right-4 bottom-5 pb-[env(safe-area-inset-bottom)] z-50 flex flex-col items-center gap-3"
     >
-      <a
-        href={waUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="WhatsApp"
-        onClick={() => trackEvent("click_whatsapp", "floating_fab", "WhatsApp")}
-        className="w-12 h-12 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center shadow-lg shadow-[#25D366]/30 hover:scale-105 active:scale-95 transition-transform"
-      >
-        <IconWhatsApp className="w-6 h-6" />
-      </a>
       <a
         href={messengerUrl}
         target="_blank"
