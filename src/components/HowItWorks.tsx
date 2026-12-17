@@ -1,8 +1,8 @@
-import { LINE_URL, WHATSAPP_NUMBER, type Locale } from "@/lib/site";
+import { LINE_URL, MESSENGER_URL, type Locale } from "@/lib/site";
 import type { Dict } from "@/dictionaries";
 import Reveal from "./Reveal";
 import SectionHeader from "./SectionHeader";
-import { IconChat, IconCheckCircle, IconSparkle, IconWhatsApp, IconArrow } from "./icons";
+import { IconChat, IconCheckCircle, IconSparkle, IconMessenger, IconArrow } from "./icons";
 
 const STEP_ICONS = [IconChat, IconCheckCircle, IconSparkle];
 
@@ -50,12 +50,12 @@ export default function HowItWorks({
                 <IconChat className="w-4 h-4" /> {dict.mobileBar.line}
               </a>
               <a
-                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                href={MESSENGER_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-sm bg-[#25d366] hover:bg-[#20bd5a] text-white border-0"
+                className="btn btn-sm bg-[#0084FF] hover:bg-[#0073e6] text-white border-0"
               >
-                <IconWhatsApp className="w-4 h-4" /> WhatsApp
+                <IconMessenger className="w-4 h-4" /> Messenger
               </a>
             </div>
           }

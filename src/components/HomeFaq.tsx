@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { FAQS } from "@/data";
-import { LINE_URL, WHATSAPP_NUMBER, type Locale } from "@/lib/site";
-import { IconChat, IconArrow, IconWhatsApp } from "./icons";
+import { LINE_URL, MESSENGER_URL, type Locale } from "@/lib/site";
+import { IconChat, IconArrow, IconMessenger } from "./icons";
 import Reveal from "./Reveal";
 import SectionHeader from "./SectionHeader";
 
@@ -114,13 +114,13 @@ export default function HomeFaq({ lang = "en" }: { lang: Locale }) {
               {t.chatLine}
             </a>
             <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}`}
+              href={MESSENGER_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-sm bg-[#25d366] hover:bg-[#20bd5a] text-white border-0 gap-1.5"
+              className="btn btn-sm bg-[#0084FF] hover:bg-[#0073e6] text-white border-0 gap-1.5"
             >
-              <IconWhatsApp className="w-4 h-4" />
-              WhatsApp
+              <IconMessenger className="w-4 h-4" />
+              Messenger
             </a>
           </div>
         </div>
