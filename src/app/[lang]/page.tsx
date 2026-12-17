@@ -22,6 +22,7 @@ import TrustStrip from "@/components/TrustStrip";
 import HomeReviews from "@/components/HomeReviews";
 import HomeFaq from "@/components/HomeFaq";
 import PricingSection from "@/components/PricingSection";
+import QuickQuoteEstimator from "@/components/QuickQuoteEstimator";
 import {
   IconArrow,
   IconCalendar,
@@ -321,6 +322,7 @@ export default async function Home({
       </section>
 
       {/* PRICING TABLE (2 LANGUAGES) */}
+      <QuickQuoteEstimator lang={locale} />
       <PricingSection lang={locale} />
 
       {/* 4. 3 EASY STEPS TO A CLEAN HOME */}
@@ -379,7 +381,7 @@ export default async function Home({
 
       <GuaranteeSection dict={dict} />
 
-      <AreasSection dict={dict} className="bg-slate-50 border-b border-slate-100" />
+      <AreasSection dict={dict} lang={locale} className="bg-slate-50 border-b border-slate-100" />
 
       {/* BLOG */}
       <section className="section">

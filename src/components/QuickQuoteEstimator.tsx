@@ -1,0 +1,179 @@
+"use client";
+
+import { useState } from "react";
+import type { Locale } from "@/lib/site";
+import { RATE_TEXT } from "@/lib/rates";
+import { channelHref } from "@/lib/channels";
+import {
+  computeQuote,
+  formatBaht,
+  hourChoices,
+  quoteLabels,
+  quoteMessage,
+  type PropertyType,
+  type ServiceFocus,
+} from "@/lib/quote";
+import { quoteUiText } from "@/lib/quoteText";
+import { trackEvent } from "@/lib/pixel";
+import { IconChat, IconSparkle, IconWhatsApp } from "./icons";
+import Reveal from "./Reveal";
+
+const PROPERTIES: PropertyType[] = ["condo", "house", "office"];
+const FOCUSES: ServiceFocus[] = ["weekly", "basic", "deep"];
+
+export default function QuickQuoteEstimator({
+  lang,
+  defaultProperty = "condo",
+  defaultFocus = "weekly",
+  area,
+}: {
+  lang: Locale;
+  defaultProperty?: PropertyType;
+  defaultFocus?: ServiceFocus;
+  area?: string;
+}) {
+  const [property, setProperty] = useState<PropertyType>(defaultProperty);
+  const [focus, setFocus] = useState<ServiceFocus>(defaultFocus);
+  const [hours, setHours] = useState<number>(3);
+
+  const ui = quoteUiText(lang);
+  const labels = quoteLabels(lang);
+  const hoursList = hourChoices(focus);
+  const input = { property, focus, hours, area };
+  const quote = computeQuote(input);
+  const message = quoteMessage(input, quote, lang);
+  const note = RATE_TEXT[lang].bkEstimateNote;
+  const priceText = `${quote.isFrom ? ui.fromPrefix : quote.isEstimate ? ui.approxPrefix : ""}${formatBaht(quote.price)}${quote.isFrom ? "" : ui.perVisitSuffix}`;
+  const isThai = lang === "th";
+
+  const lineHref = channelHref("line", message, "");
+  const waHref = channelHref("whatsapp", message, "");
+  const trackLabel = `${focus}_${property}`;
+
+  return (
+    <section className="container-x py-10 md:py-14">
+      <Reveal>
+        <div className="card p-6 md:p-10 border border-sky-200/80 bg-gradient-to-br from-sky-50/70 via-white to-white shadow-lg shadow-sky-900/5">
+          <div className="grid lg:grid-cols-[1.25fr_0.9fr] gap-8 items-center">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-100/80 px-3 py-1 rounded-full">
+                <IconSparkle className="w-3.5 h-3.5" />
+                {ui.eyebrow}
+              </span>
+              <h2 className="mt-3 text-2xl md:text-3xl font-bold tracking-tight text-ink">{ui.title}</h2>
+              <p className="mt-2 text-sm md:text-base text-slate-600">{ui.subtitle}</p>
+
+              <div className="mt-6 grid gap-5">
+                <div>
+                  <div className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">{ui.propertyLabel}</div>
+                  <div className="flex flex-wrap gap-2">
+                    {PROPERTIES.map((p) => (
+                      <button
+                        key={p}
+                        type="button"
+                        onClick={() => setProperty(p)}
+                        className={`px-4 py-2 rounded-xl text-sm font-semibold border transition cursor-pointer ${
+                          property === p
+                            ? "bg-sky-600 text-white border-sky-600 shadow-sm"
+                            : "bg-white text-ink border-slate-200 hover:border-sky-300"
+                        }`}
+                      >
+                        {labels.property[p]}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <div className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">{ui.focusLabel}</div>
+                  <div className="flex flex-wrap gap-2">
+                    {FOCUSES.map((f) => (
+                      <button
+                        key={f}
+                        type="button"
+                        onClick={() => setFocus(f)}
+                        className={`px-4 py-2 rounded-xl text-sm font-semibold border transition cursor-pointer ${
+                          focus === f
+                            ? "bg-sky-600 text-white border-sky-600 shadow-sm"
+                            : "bg-white text-ink border-slate-200 hover:border-sky-300"
+                        }`}
+                      >
+                        {labels.focus[f]}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {hoursList.length > 0 && (
+                  <div>
+                    <div className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">{ui.hoursLabel}</div>
+                    <div className="flex flex-wrap gap-2">
+                      {hoursList.map((h) => (
+                        <button
+                          key={h}
+                          type="button"
+                          onClick={() => setHours(h)}
+                          className={`px-4 py-2 rounded-xl text-sm font-semibold border transition cursor-pointer ${
+                            hours === h
+                              ? "bg-sky-600 text-white border-sky-600 shadow-sm"
+                              : "bg-white text-ink border-slate-200 hover:border-sky-300"
+                          }`}
+                        >
+                          {h} {ui.hoursUnit}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="rounded-2xl bg-white border border-slate-200/90 p-6 md:p-7 shadow-sm">
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-500">{ui.estimateLabel}</div>
+              <div className="mt-2 text-3xl md:text-4xl font-black text-sky-700 tracking-tight">{priceText}</div>
+              <p className="mt-3 text-xs leading-relaxed text-slate-500">{note}</p>
+
+              <div className="mt-6 grid gap-2.5">
+                {isThai ? (
+                  <a
+                    href={lineHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent("quick_quote_click", "conversion", trackLabel)}
+                    className="btn btn-line w-full justify-center"
+                  >
+                    <IconChat className="w-5 h-5" />
+                    {ui.ctaLine}
+                  </a>
+                ) : (
+                  <div className="flex flex-col sm:flex-row gap-2.5">
+                    <a
+                      href={waHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackEvent("quick_quote_click", "conversion", trackLabel)}
+                      className="btn flex-1 justify-center bg-[#25D366] hover:bg-[#20bd5a] text-white"
+                    >
+                      <IconWhatsApp className="w-5 h-5" />
+                      {ui.ctaWhatsapp}
+                    </a>
+                    <a
+                      href={lineHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackEvent("quick_quote_click", "conversion", trackLabel)}
+                      className="btn btn-line justify-center"
+                    >
+                      <IconChat className="w-5 h-5" />
+                      {ui.ctaLineSecondary}
+                    </a>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </Reveal>
+    </section>
+  );
+}

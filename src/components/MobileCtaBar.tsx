@@ -1,13 +1,17 @@
 "use client";
 
-import { LINE_URL, PHONE_LINK, WHATSAPP_NUMBER, type Locale } from "@/lib/site";
+import { PHONE_LINK, type Locale } from "@/lib/site";
+import { channelHref } from "@/lib/channels";
+import { contactMessage } from "@/lib/quote";
 import type { Dict } from "@/dictionaries";
 import { IconChat, IconPhone, IconWhatsApp } from "./icons";
 import { trackEvent } from "./Analytics";
 
 /** Smart adaptive LINE / WhatsApp / Call sticky bar shown on phones only. */
 export default function MobileCtaBar({ dict, lang }: { dict: Dict; lang: Locale }) {
-  const waUrl = `https://wa.me/${WHATSAPP_NUMBER}`;
+  const msg = contactMessage(lang);
+  const lineUrl = channelHref("line", msg, "");
+  const waUrl = channelHref("whatsapp", msg, "");
   const isThai = lang === "th";
 
   return (
@@ -19,7 +23,7 @@ export default function MobileCtaBar({ dict, lang }: { dict: Dict; lang: Locale 
         <>
           {/* Primary Action for Thai customers: LINE */}
           <a
-            href={LINE_URL}
+            href={lineUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent("click_line", "mobile_bar", "LINE Chat")}
@@ -79,7 +83,7 @@ export default function MobileCtaBar({ dict, lang }: { dict: Dict; lang: Locale 
 
           {/* LINE icon */}
           <a
-            href={LINE_URL}
+            href={lineUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={dict.mobileBar.line}

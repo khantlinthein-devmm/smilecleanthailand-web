@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { LOCALES, LOCALE_META, SITE_URL, alternatesFor } from "@/lib/site";
+import { AREA_LOCALES, AREAS } from "@/lib/areas";
 import { SERVICES, POSTS } from "@/data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -35,5 +36,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [`${SITE_URL}${post.image}`],
     }));
   });
-  return [...localizedPages, ...localizedPosts];
+  const areaPages = AREAS.flatMap((area) => {
+    const languages = Object.fromEntries(
+      AREA_LOCALES.map((locale) => [
+        LOCALE_META[locale].hreflang,
+        `${SITE_URL}/${locale}/areas/${area.slug}`,
+      ]),
+    );
+    return AREA_LOCALES.map((locale) => ({
+      url: `${SITE_URL}/${locale}/areas/${area.slug}`,
+      alternates: { languages },
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    }));
+  });
+  return [...localizedPages, ...areaPages, ...localizedPosts];
 }

@@ -1,11 +1,15 @@
-import { LINE_URL, PHONE_DISPLAY, PHONE_LINK, type Locale } from "@/lib/site";
+import { PHONE_DISPLAY, PHONE_LINK, type Locale } from "@/lib/site";
+import { channelHref } from "@/lib/channels";
+import { contactMessage } from "@/lib/quote";
 import { getDictionary } from "@/dictionaries";
 import { IconChat, IconPhone } from "./icons";
 import Reveal from "./Reveal";
 import LineQr from "./LineQr";
+import TrackedLink from "./TrackedLink";
 
-export default async function CtaBand({ lang }: { lang: Locale }) {
+export default async function CtaBand({ lang, serviceTitle }: { lang: Locale; serviceTitle?: string }) {
   const dict = await getDictionary(lang);
+  const lineHref = channelHref("line", contactMessage(lang, serviceTitle), "");
   return (
     <section className="container-x py-16 md:py-24">
       <Reveal>
@@ -17,10 +21,16 @@ export default async function CtaBand({ lang }: { lang: Locale }) {
               <h2 className="text-3xl md:text-4xl font-bold tracking-tight max-w-xl">{dict.ctaBand.title}</h2>
               <p className="mt-4 text-lg text-sky-50/85">{dict.ctaBand.body}</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a href={LINE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-white btn-lg">
+                <TrackedLink
+                  href={lineHref}
+                  action="click_line"
+                  category="cta_band"
+                  label={serviceTitle ?? "general"}
+                  className="btn btn-white btn-lg"
+                >
                   <IconChat className="w-5 h-5 text-line" />
                   {dict.ctaBand.button}
-                </a>
+                </TrackedLink>
                 <a href={PHONE_LINK} className="btn btn-ghost btn-lg">
                   <IconPhone className="w-4 h-4" />
                   {PHONE_DISPLAY}
