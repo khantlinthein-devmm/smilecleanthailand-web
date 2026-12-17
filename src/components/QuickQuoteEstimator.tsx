@@ -60,9 +60,9 @@ export default function QuickQuoteEstimator({
   return (
     <section className="container-x py-10 md:py-14">
       <Reveal>
-        <div className="card p-6 md:p-10 border border-sky-200/80 bg-gradient-to-br from-sky-50/70 via-white to-white shadow-lg shadow-sky-900/5">
-          <div className="grid lg:grid-cols-[1.25fr_0.9fr] gap-8 items-center">
-            <div>
+        <div className="card p-4 sm:p-6 md:p-10 border border-sky-200/80 bg-gradient-to-br from-sky-50/70 via-white to-white shadow-lg shadow-sky-900/5 overflow-hidden">
+          <div className="grid lg:grid-cols-[1.25fr_0.9fr] gap-6 md:gap-8 items-center">
+            <div className="min-w-0">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-100/80 px-3 py-1 rounded-full">
                 <IconSparkle className="w-3.5 h-3.5" />
                 {ui.eyebrow}
@@ -80,7 +80,7 @@ export default function QuickQuoteEstimator({
                         type="button"
                         aria-pressed={property === p}
                         onClick={() => setProperty(p)}
-                        className={`min-h-[44px] px-2 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer text-center ${
+                        className={`min-h-[44px] px-1.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm leading-tight font-semibold border transition cursor-pointer text-center ${
                           property === p
                             ? "bg-sky-600 text-white border-sky-600 shadow-sm"
                             : "bg-white text-ink border-slate-200 hover:border-sky-300"
@@ -101,7 +101,7 @@ export default function QuickQuoteEstimator({
                         type="button"
                         aria-pressed={focus === f}
                         onClick={() => setFocus(f)}
-                        className={`min-h-[44px] px-2 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer text-center ${
+                        className={`min-h-[44px] px-1.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm leading-tight font-semibold border transition cursor-pointer text-center ${
                           focus === f
                             ? "bg-sky-600 text-white border-sky-600 shadow-sm"
                             : "bg-white text-ink border-slate-200 hover:border-sky-300"
@@ -123,7 +123,7 @@ export default function QuickQuoteEstimator({
                           type="button"
                           aria-pressed={hours === h}
                           onClick={() => setHours(h)}
-                          className={`min-h-[44px] px-2 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer text-center ${
+                          className={`min-h-[44px] px-1.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm leading-tight font-semibold border transition cursor-pointer text-center ${
                             hours === h
                               ? "bg-sky-600 text-white border-sky-600 shadow-sm"
                               : "bg-white text-ink border-slate-200 hover:border-sky-300"
@@ -138,7 +138,7 @@ export default function QuickQuoteEstimator({
               </div>
             </div>
 
-            <div className="rounded-2xl bg-white border border-slate-200/90 p-6 md:p-7 shadow-sm">
+            <div className="min-w-0 rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 md:p-7 shadow-sm">
               <div className="text-xs font-bold uppercase tracking-wider text-slate-500">{ui.estimateLabel}</div>
               <div className="mt-2 text-3xl md:text-4xl font-black text-sky-700 tracking-tight">{priceText}</div>
               <p className="mt-3 text-xs leading-relaxed text-slate-500">{note}</p>
