@@ -145,16 +145,28 @@ export default function QuickQuoteEstimator({
 
               <div className="mt-6 grid gap-2.5">
                 {isThai ? (
-                  <a
-                    href={lineHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={handleLineClick}
-                    className="btn btn-line w-full justify-center"
-                  >
-                    <IconChat className="w-5 h-5" />
-                    {ui.ctaLine}
-                  </a>
+                  <div className="grid gap-2.5">
+                    <a
+                      href={lineHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={handleLineClick}
+                      className="btn btn-line w-full justify-center min-h-[44px]"
+                    >
+                      <IconChat className="w-5 h-5" />
+                      {ui.ctaLine}
+                    </a>
+                    <a
+                      href={messengerUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackEvent("quick_quote_click", "conversion", trackLabel)}
+                      className="btn w-full justify-center min-h-[44px] bg-[#0084FF] hover:bg-[#0073e6] text-white"
+                    >
+                      <IconMessenger className="w-5 h-5" />
+                      {ui.ctaMessenger}
+                    </a>
+                  </div>
                 ) : (
                   <div className="flex flex-col sm:flex-row gap-2.5">
                     <a
