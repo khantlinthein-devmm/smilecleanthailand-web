@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { computeQuote, quoteMessage, hourChoices, type QuoteInput } from "./quote";
+import { computeQuote, quoteMessage, hourChoices, contactMessage, type QuoteInput } from "./quote";
 
 test("condo weekly 3h = 840", () =>
   assert.deepEqual(computeQuote({ property: "condo", focus: "weekly", hours: 3 }), {
@@ -56,4 +56,10 @@ test("thai message survives URL round trip", () => {
   const i: QuoteInput = { property: "condo", focus: "weekly", hours: 3 };
   const m = quoteMessage(i, computeQuote(i), "th");
   assert.equal(decodeURIComponent(encodeURIComponent(m)), m);
+});
+test("contactMessage includes service title when provided and generic fallback otherwise", () => {
+  assert.ok(contactMessage("th", "แม่บ้านรายสัปดาห์").includes("แม่บ้านรายสัปดาห์"));
+  assert.ok(contactMessage("th").includes("ทำความสะอาด"));
+  assert.ok(contactMessage("en", "Office Cleaning").includes("Office Cleaning"));
+  assert.ok(contactMessage("en").includes("your cleaning service"));
 });

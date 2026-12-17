@@ -14,6 +14,9 @@ import { SERVICES } from "@/data";
 import CtaBand from "@/components/CtaBand";
 import HowItWorks from "@/components/HowItWorks";
 import GuaranteeSection from "@/components/GuaranteeSection";
+import { channelHref } from "@/lib/channels";
+import { contactMessage } from "@/lib/quote";
+import TrackedLink from "@/components/TrackedLink";
 import AreasSection from "@/components/AreasSection";
 import QuickQuoteEstimator from "@/components/QuickQuoteEstimator";
 import Reveal from "@/components/Reveal";
@@ -228,10 +231,16 @@ export default async function ServiceDetail({ params }: { params: Promise<{ lang
                 <Link href={`/${locale}/booking?service=${slug}`} className="btn btn-primary">
                   <IconCalendar className="w-4 h-4" /> {dict.booking.ctaService}
                 </Link>
-                <a href={LINE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-line">
+                <TrackedLink
+                  href={channelHref("line", contactMessage(locale, t.title), "")}
+                  action="click_line"
+                  category="service_sidebar"
+                  label={slug}
+                  className="btn btn-line"
+                >
                   <IconChat className="w-4 h-4" />
                   {locale === "th" && slug === "weekly-cleaning" ? "ขอราคาแม่บ้านรายสัปดาห์ทาง LINE" : dict.hero.ctaLine}
-                </a>
+                </TrackedLink>
                 <a href={PHONE_LINK} className="btn btn-outline">
                   <IconPhone className="w-4 h-4" /> {PHONE_DISPLAY}
                 </a>
@@ -303,7 +312,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ lang
       {CHECKLIST_SERVICES.includes(slug) && <WhatWeClean dict={dict} />}
       <HowItWorks dict={dict} className="bg-slate-50 border-t border-slate-100" />
       <GuaranteeSection dict={dict} />
-      <CtaBand lang={locale} />
+      <CtaBand lang={locale} serviceTitle={t.title} />
     </>
   );
 }

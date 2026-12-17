@@ -78,3 +78,10 @@ export function quoteMessage(input: QuoteInput, quote: Quote, locale: Locale): s
   const area = input.area ? ` in ${input.area}` : "";
   return `Hi, I'm interested in ${l.focus[input.focus].toLowerCase()} (${l.property[input.property]}${hours})${area}. Website estimate: ${priceText}. Could you check availability?`;
 }
+
+export function contactMessage(locale: Locale, serviceTitle?: string): string {
+  if (locale === "th") {
+    return `สวัสดีค่ะ สนใจบริการ${serviceTitle ?? "ทำความสะอาด"} จากหน้าเว็บ ขอประเมินราคาค่ะ`;
+  }
+  return `Hi, I'm interested in ${serviceTitle ?? "your cleaning service"} (from your website). Could I get a quote?`;
+}
