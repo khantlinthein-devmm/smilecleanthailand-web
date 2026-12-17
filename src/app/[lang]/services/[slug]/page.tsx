@@ -15,6 +15,7 @@ import CtaBand from "@/components/CtaBand";
 import HowItWorks from "@/components/HowItWorks";
 import GuaranteeSection from "@/components/GuaranteeSection";
 import AreasSection from "@/components/AreasSection";
+import QuickQuoteEstimator from "@/components/QuickQuoteEstimator";
 import Reveal from "@/components/Reveal";
 import ServiceImage from "@/components/ServiceImage";
 import { IconArrow, IconCalendar, IconChat, IconCheckCircle, IconPhone, IconShield, SERVICE_ICONS } from "@/components/icons";
@@ -150,6 +151,13 @@ export default async function ServiceDetail({ params }: { params: Promise<{ lang
         </Link>
         }
       />
+      {(slug === "weekly-cleaning" || slug === "office-cleaning") && (
+        <QuickQuoteEstimator
+          lang={locale}
+          defaultProperty={slug === "office-cleaning" ? "office" : "condo"}
+          defaultFocus="weekly"
+        />
+      )}
       <section className="section">
         <div className="container-x grid lg:grid-cols-[1fr_22rem] gap-10 items-start">
           <div>
