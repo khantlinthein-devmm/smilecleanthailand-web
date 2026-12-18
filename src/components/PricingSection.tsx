@@ -193,38 +193,38 @@ export const PRICING_ITEMS: PricingItem[] = [
     th: {
       title: "ซักอบฆ่าเชื้อที่นอน",
       subtitle: "Mattress Steam Cleaning",
-      scope: "ที่นอน 3.5 ฟุตขึ้นไป",
+      scope: "Queen (150 ซม.) ฿1,500 · King (180 ซม.) ฿1,800",
       duration: "1–2 ชั่วโมง",
-      highlight: "สกัดซักไอน้ำล้ำลึก ฆ่าเชื้อโรค กำจัดไรฝุ่น คราบเหงื่อไคลสะสม",
+      highlight: "สกัดซักไอน้ำล้ำลึก (Kärcher Puzzi) ฆ่าเชื้อโรค กำจัดไรฝุ่น คราบเหงื่อไคลสะสม",
     },
     en: {
-      title: "Mattress Sanitization",
+      title: "Mattress Cleaning",
       subtitle: "Steam Extraction",
-      scope: "3.5 ft. mattress & up",
+      scope: "Queen (150 cm) ฿1,500 · King (180 cm) ฿1,800",
       duration: "1–2 hours",
-      highlight: "Hot steam extraction, eliminates dust mites, sweat stains & allergens",
+      highlight: "Hot steam extraction (Kärcher Puzzi), eliminates dust mites, sweat stains & allergens",
     },
-    startingPriceThb: 800,
+    startingPriceThb: 1500,
   },
   {
     id: "sofa-cleaning",
     category: "special",
     slug: "upholstery-cleaning",
     th: {
-      title: "ซักทำความสะอาดโซฟา 2 ที่นั่ง",
-      subtitle: "2-Seater Sofa Cleaning",
-      scope: "โซฟา 2 ที่นั่ง (2-Seat)",
+      title: "ซักทำความสะอาดโซฟา",
+      subtitle: "Sofa Cleaning",
+      scope: "2 ที่นั่ง ฿1,100 · L-Shaped ฿1,800",
       duration: "1–2 ชั่วโมง",
       highlight: "ฟื้นฟูเส้นใยผ้า ดูดฝุ่นและสกัดคราบฝังแน่น เชื้อราและกลิ่นอับ",
     },
     en: {
-      title: "2-Seater Sofa Cleaning",
+      title: "Sofa Cleaning",
       subtitle: "Deep Extraction",
-      scope: "2-Seat Sofa",
+      scope: "2-Seat ฿1,100 · L-Shaped ฿1,800",
       duration: "1–2 hours",
       highlight: "Fabric fiber renewal, deep stain extraction, mold & odor neutralizer",
     },
-    startingPriceThb: 900,
+    startingPriceThb: 1100,
   },
   {
     id: "bird-poop-cleaning",
@@ -232,23 +232,23 @@ export const PRICING_ITEMS: PricingItem[] = [
     slug: "balcony-cleaning",
     badge: {
       th: "ขจัดมูลนก",
-      en: "Bird Poop",
+      en: "Bird Dropping",
     },
     th: {
-      title: "ทำความสะอาดคราบมูลนก",
-      subtitle: "Balcony Bird Poop Cleaning",
+      title: "ล้างระเบียง + ขจัดมูลนก",
+      subtitle: "Balcony + Bird Dropping Cleaning",
       scope: "ระเบียงต่ำกว่า 10 ตร.ม.",
       duration: "1–2 ชั่วโมง",
       highlight: "ขจัดมูลนก ฉีดล้างฆ่าเชื้อโรค คราบฝังแน่นบริเวณระเบียงห้อง",
     },
     en: {
-      title: "Bird Poop Cleaning",
+      title: "Balcony + Bird Dropping Cleaning",
       subtitle: "Balcony Sanitization",
       scope: "Balcony area under 10 sq.m.",
       duration: "1–2 hours",
       highlight: "Safe bird droppings removal, disinfectant wash, stain eradication",
     },
-    startingPriceThb: 900,
+    startingPriceThb: 1400,
   },
   {
     id: "bird-netting-install",
@@ -428,6 +428,20 @@ export default function PricingSection({ lang = "th" }: { lang: Locale }) {
               {tab.label}
             </button>
           ))}
+        </div>
+
+        {/* Bundle Promo */}
+        <div className="mt-6 flex justify-center">
+          <div className="inline-flex items-center gap-2.5 rounded-2xl bg-amber-50 border border-amber-200/90 px-4 py-2.5 text-xs sm:text-sm font-semibold text-amber-900 shadow-xs text-center">
+            <span className="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-extrabold tracking-wide shrink-0">
+              10% OFF
+            </span>
+            <span>
+              {isEn
+                ? "Get 10% OFF when you book Condo Cleaning + 1 or more services"
+                : "รับส่วนลด 10% เมื่อจองทำความสะอาดคอนโด + บริการอื่นเพิ่ม 1 อย่างขึ้นไป"}
+            </span>
+          </div>
         </div>
 
         {/* Pricing Cards Grid */}

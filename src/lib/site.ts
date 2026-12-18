@@ -26,8 +26,8 @@ export const SERVICE_STARTING_PRICES: Record<string, number> = {
   "junk-removal": 1500,
   "office-cleaning": 1500,
   "air-condition-services": 800,
-  "balcony-cleaning": 1000,
-  "upholstery-cleaning": 900,
+  "balcony-cleaning": 1400,
+  "upholstery-cleaning": 1100,
   "airbnb-turnover": 850,
 };
 
