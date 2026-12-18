@@ -39,6 +39,7 @@ export async function generateMetadata({
   return {
     ...baseMeta,
     title: { absolute: t.title },
+    openGraph: { ...baseMeta.openGraph, title: t.title },
     alternates: {
       canonical: `${SITE_URL}/${lang}/areas/${slug}`,
       languages: {
@@ -68,10 +69,7 @@ export default async function AreaDetail({
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
   const jsonLd = [
-    breadcrumbSchema(lang, dict.nav.home, [
-      [dict.areas.title, "/"],
-      [t.name, `/areas/${slug}`],
-    ]),
+    breadcrumbSchema(lang, dict.nav.home, [[t.name, `/areas/${slug}`]]),
     faqSchema(t.faqs),
   ];
 

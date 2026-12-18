@@ -19,16 +19,7 @@ export type Area = {
 export const AREA_LOCALES = ["th", "en"] as const;
 export type AreaLocale = (typeof AREA_LOCALES)[number];
 
-export const UNMAPPED_AREAS: readonly string[] = [
-  "Bang Kapi",
-  "Lat Phrao",
-  "Suan Luang",
-  "Samut Prakan",
-  "บางกะปิ",
-  "ลาดพร้าว",
-  "สวนหลวง",
-  "สมุทรปราการ",
-];
+export const UNMAPPED_AREAS: readonly string[] = [];
 
 export const AREAS: Area[] = [
   {
@@ -37,7 +28,7 @@ export const AREAS: Area[] = [
     featuredServices: ["weekly-cleaning", "condo-cleaning", "office-cleaning", "move-in-move-out"],
     th: {
       name: "สุขุมวิท – อโศก – พร้อมพงษ์",
-      title: "แม่บ้านรายสัปดาห์ & ทำความสะอาดคอนโด สุขุมวิท อโศก พร้อมพงษ์ | Smile Clean",
+      title: "แม่บ้านรายสัปดาห์ คอนโด สุขุมวิท อโศก | Smile Clean",
       description:
         "บริการแม่บ้านรายสัปดาห์ ทำความสะอาดคอนโดและออฟฟิศย่านสุขุมวิท อโศก พร้อมพงษ์ เริ่มต้น ฿280/ชม. รวมอุปกรณ์และน้ำยา จองคิวผ่าน LINE",
       intro: [
@@ -54,7 +45,7 @@ export const AREAS: Area[] = [
     },
     en: {
       name: "Sukhumvit – Asok – Phrom Phong",
-      title: "Weekly Maid & Condo Cleaning in Sukhumvit, Asok & Phrom Phong | Smile Clean",
+      title: "Weekly Maid & Condo Cleaning Sukhumvit Asok | Smile Clean",
       description:
         "Book weekly maid service, condo cleaning and office cleaning around Sukhumvit, Asok and Phrom Phong. From ฿280/hr with supplies included.",
       intro: [
@@ -76,7 +67,7 @@ export const AREAS: Area[] = [
     featuredServices: ["weekly-cleaning", "condo-cleaning", "deep-cleaning", "after-renovation"],
     th: {
       name: "ทองหล่อ – เอกมัย",
-      title: "แม่บ้านรายสัปดาห์ & ทำความสะอาดคอนโด ทองหล่อ เอกมัย | Smile Clean",
+      title: "แม่บ้านรายสัปดาห์ คอนโด ทองหล่อ เอกมัย | Smile Clean",
       description:
         "บริการแม่บ้านรายสัปดาห์ ล้างคอนโดและบิ๊กคลีนนิ่งย่านทองหล่อ เอกมัย เริ่มต้น ฿280/ชม. ทีมประจำเข้าซอยสะดวก จองผ่าน LINE",
       intro: [
@@ -93,7 +84,7 @@ export const AREAS: Area[] = [
     },
     en: {
       name: "Thong Lo – Ekkamai",
-      title: "Weekly Maid & Condo Cleaning in Thong Lo & Ekkamai | Smile Clean",
+      title: "Weekly Maid & Condo Cleaning Thong Lo Ekkamai | Smile Clean",
       description:
         "Reliable weekly maid, condo cleaning and deep cleaning in Thong Lo and Ekkamai from ฿280/hr. Supplies included, fast booking via WhatsApp or LINE.",
       intro: [
@@ -115,7 +106,7 @@ export const AREAS: Area[] = [
     featuredServices: ["weekly-cleaning", "condo-cleaning", "office-cleaning", "air-condition-services"],
     th: {
       name: "อ่อนนุช – พระโขนง",
-      title: "แม่บ้านรายสัปดาห์ & ทำความสะอาดคอนโด อ่อนนุช พระโขนง | Smile Clean",
+      title: "แม่บ้านรายสัปดาห์ คอนโด อ่อนนุช พระโขนง | Smile Clean",
       description:
         "บริการแม่บ้านรายสัปดาห์และทำความสะอาดคอนโดย่านอ่อนนุช พระโขนง ใกล้ฐานทีมงาน ฟรีค่าเดินทางภายใน 8 กม. เริ่มต้น ฿280/ชม.",
       intro: [
@@ -132,7 +123,7 @@ export const AREAS: Area[] = [
     },
     en: {
       name: "On Nut – Phra Khanong",
-      title: "Weekly Maid & Condo Cleaning in On Nut & Phra Khanong | Smile Clean",
+      title: "Weekly Maid & Condo Cleaning On Nut Phra Khanong | Smile Clean",
       description:
         "Fast-dispatch weekly maid, condo cleaning and AC cleaning in On Nut and Phra Khanong. Free transport within 8 km of our On Nut base.",
       intro: [
@@ -232,7 +223,7 @@ export const AREAS: Area[] = [
     featuredServices: ["weekly-cleaning", "condo-cleaning", "office-cleaning", "move-in-move-out"],
     th: {
       name: "พระราม 9 – รัชดา",
-      title: "แม่บ้านรายสัปดาห์ คอนโด & ออฟฟิศ พระราม 9 รัชดา | Smile Clean",
+      title: "แม่บ้านรายสัปดาห์ ออฟฟิศ คอนโด พระราม 9 รัชดา | Smile Clean",
       description:
         "บริการแม่บ้านรายสัปดาห์ ทำความสะอาดคอนโดและออฟฟิศย่านพระราม 9 รัชดา ห้วยขวาง เริ่มต้น ฿280/ชม. รวมอุปกรณ์ จองผ่าน LINE",
       intro: [
@@ -249,7 +240,7 @@ export const AREAS: Area[] = [
     },
     en: {
       name: "Rama 9 – Ratchada",
-      title: "Weekly Maid, Condo & Office Cleaning in Rama 9 & Ratchada | Smile Clean",
+      title: "Weekly Maid & Office Cleaning Rama 9 Ratchada | Smile Clean",
       description:
         "Weekly maid service, condo cleaning and office cleaning around Rama 9 and Ratchada from ฿280/hr. Supplies included, easy chat booking.",
       intro: [
@@ -262,6 +253,162 @@ export const AREAS: Area[] = [
         { q: "Do you offer weekly condo cleaning in Rama 9 and Ratchada?", a: "Yes, starting at ฿280/cleaner/hr (3-hour minimum = ฿840/visit) with all supplies included." },
         { q: "Can you do move-out cleaning for condos near MRT Rama 9?", a: "Yes, Move-In / Move-Out cleaning starts from ฿1,400." },
         { q: "Do you support weekly office cleaning in Rama 9?", a: "Yes, at ฿300/cleaner/hr with quotations, receipts and tax invoices available." },
+      ],
+    },
+  },
+  {
+    slug: "lat-phrao",
+    aliases: ["Lat Phrao", "ลาดพร้าว"],
+    featuredServices: ["weekly-cleaning", "condo-cleaning", "house-cleaning", "office-cleaning"],
+    th: {
+      name: "ลาดพร้าว",
+      title: "แม่บ้านรายสัปดาห์ คอนโด บ้าน ลาดพร้าว | Smile Clean",
+      description:
+        "บริการแม่บ้านรายสัปดาห์ ทำความสะอาดคอนโด บ้านเดี่ยว และออฟฟิศย่านลาดพร้าว – ห้าแยกลาดพร้าว – โชคชัย 4 เริ่ม ฿280/ชม. จองผ่าน LINE",
+      intro: [
+        "ย่านลาดพร้าวมีความหลากหลายตั้งแต่คอนโดแนว MRT/BTS ห้าแยกลาดพร้าว ไปจนถึงทาวน์โฮมและบ้านเดี่ยวในซอยโชคชัย 4 – ลาดพร้าว 71 ทีมของเราจัดคิวเข้าบริการได้ทั้งรายสัปดาห์และรายครั้ง",
+        "เหมาะสำหรับคนทำงานที่ต้องการแม่บ้านรายสัปดาห์เข้าดูแลประจำทุกสัปดาห์ หรือครอบครัวที่ต้องการบิ๊กคลีนนิ่งก่อนย้ายเข้าอยู่",
+      ],
+      buildings: "ครอบคลุมคอนโดรอบ BTS ห้าแยกลาดพร้าว, MRT ลาดพร้าว, โชคชัย 4, วังหิน และถนนลาดพร้าว",
+      travel: "เดินทางจากฐานอ่อนนุชขึ้นทางเลียบด่วนรามอินทราหรือรัชดาได้สะดวก ค่าเดินทางคิดตามระยะทางจริงใน Google Maps",
+      faqs: [
+        { q: "รับแม่บ้านรายสัปดาห์คอนโดแถวห้าแยกลาดพร้าวไหม?", a: "รับครับ อัตราคอนโดรายสัปดาห์เริ่มต้น ฿280/คน/ชม. ขั้นต่ำ 3 ชั่วโมง (฿840/ครั้ง) รวมอุปกรณ์และน้ำยา" },
+        { q: "บ้านเดี่ยวในซอยลาดพร้าวหรือโชคชัย 4 จองกี่ชั่วโมงดี?", a: "แนะนำ 4–6 ชั่วโมง หรือทีมแม่บ้าน 2 คนในรอบ 3 ชั่วโมง สามารถทัก LINE ส่งรายละเอียดพื้นที่เพื่อประเมินก่อนได้" },
+        { q: "ต้องเตรียมอุปกรณ์ให้แม่บ้านไหม?", a: "ไม่ต้องครับ ทีมงานเตรียมอุปกรณ์และน้ำยาทำความสะอาดพื้นฐานครบชุดไปให้" },
+      ],
+    },
+    en: {
+      name: "Lat Phrao",
+      title: "Weekly Maid, Condo & House Cleaning Lat Phrao | Smile Clean",
+      description:
+        "Weekly maid service, condo and house cleaning in Lat Phrao and Ha Yaek Lat Phrao from ฿280/hr. Supplies included, book on LINE or Messenger.",
+      intro: [
+        "Lat Phrao stretches from busy BTS/MRT condos at Ha Yaek Lat Phrao to family townhomes and detached houses along Chok Chai 4 and Lat Phrao 71.",
+        "We offer consistent weekly maid schedules as well as one-time deep and move-in cleaning with all equipment included.",
+      ],
+      buildings: "Covers condos near BTS Ha Yaek Lat Phrao, MRT Lat Phrao, Chok Chai 4 and Lat Phrao Road.",
+      travel: "Connected from On Nut via Ratchada or Chalong Rat Expressway; transport follows Google Maps driving distance.",
+      faqs: [
+        { q: "Do you offer weekly condo cleaning near Ha Yaek Lat Phrao?", a: "Yes, weekly condo rates start at ฿280/cleaner/hr with a 3-hour minimum (฿840/visit)." },
+        { q: "Can I book weekly or deep cleaning for a house in Lat Phrao?", a: "Yes, you can pick 3–6 hours or 2 cleaners depending on your home size." },
+        { q: "Are cleaning supplies included?", a: "Yes, our team brings standard equipment and cleaning products." },
+      ],
+    },
+  },
+  {
+    slug: "bang-kapi",
+    aliases: ["Bang Kapi", "บางกะปิ"],
+    featuredServices: ["weekly-cleaning", "condo-cleaning", "house-cleaning", "deep-cleaning"],
+    th: {
+      name: "บางกะปิ",
+      title: "แม่บ้านรายสัปดาห์ & ทำความสะอาดบางกะปิ | Smile Clean",
+      description:
+        "บริการแม่บ้านรายสัปดาห์ ทำความสะอาดคอนโด บ้าน และหอพักย่านบางกะปิ – รามคำแหง – ลำสาลี เริ่ม ฿280/ชม. ไม่ต้องโหลดแอป จองผ่าน LINE",
+      intro: [
+        "โซนบางกะปิและรามคำแหงมีทั้งคอนโดมิเนียมใกล้มหาวิทยาลัย หมู่บ้านจัดสรร และโฮมออฟฟิศจำนวนมาก ทีมแม่บ้านของเราวิ่งจากฐานอ่อนนุชเข้าทางศรีนครินทร์ได้รวดเร็ว",
+        "รองรับทั้งแม่บ้านรายสัปดาห์ดูแลต่อเนื่อง ทำความสะอาดก่อนย้ายออก และบริการซักโซฟา/ที่นอนกำจัดไรฝุ่นด้วยเครื่อง Kärcher Puzzi",
+      ],
+      buildings: "ครอบคลุมแยกบางกะปิ, แฮปปี้แลนด์, รามคำแหง, ลำสาลี, หัวหมาก และถนนนวมินทร์ตอนต้น",
+      travel: "เชื่อมตรงจากอ่อนนุชผ่านถนนศรีนครินทร์ถึงบางกะปิได้ไว ค่าเดินทางคิดตามระยะทางจริงใน Google Maps",
+      faqs: [
+        { q: "จากอ่อนนุชมาบางกะปิค่าเดินทางแพงไหม?", a: "หลายจุดในบางกะปิและหัวหมากอยู่ใกล้ระยะ 8–10 กม. จากอ่อนนุช ค่าเดินทางเริ่มต้น ฿0–70 ตามระยะทาง Google Maps และแจ้งยอดก่อนยืนยันคิว" },
+        { q: "มีบริการทำความสะอาดคอนโดก่อนย้ายออกแถวบางกะปิไหม?", a: "มีครับ บริการ Move-In/Move-Out เริ่มต้น ฿1,400 เก็บงานละเอียดพร้อมส่งคืนห้อง" },
+        { q: "รับซักโซฟาและที่นอนในย่านบางกะปิด้วยไหม?", a: "รับครับ ซักโซฟาเริ่มต้น ฿1,100 และซักที่นอนเริ่มต้น ฿1,500" },
+      ],
+    },
+    en: {
+      name: "Bang Kapi",
+      title: "Weekly Maid & Condo Cleaning Bang Kapi | Smile Clean",
+      description:
+        "Weekly maid service, condo cleaning and deep cleaning in Bang Kapi, Ramkhamhaeng and Hua Mak from ฿280/hr. Book easily via LINE or Messenger.",
+      intro: [
+        "Bang Kapi and Ramkhamhaeng feature dense residential condos, student residences and family homes along Srinakarin and Lat Phrao.",
+        "From our On Nut base, our team reaches Bang Kapi directly via Srinakarin for weekly upkeep, move-out cleans and upholstery steam extraction.",
+      ],
+      buildings: "Covers Bang Kapi intersection, Ramkhamhaeng, Lam Sali, Hua Mak and Happyland.",
+      travel: "Direct route from On Nut along Srinakarin Road; many addresses fall within the 8–10 km distance band.",
+      faqs: [
+        { q: "How is transport calculated to Bang Kapi?", a: "Based on Google Maps driving distance from On Nut (free within 8 km, ฿70 for 8–10 km), confirmed upfront." },
+        { q: "Do you handle move-out cleaning in Bang Kapi condos?", a: "Yes, Move-In / Move-Out cleaning starts from ฿1,400." },
+        { q: "Can I book sofa or mattress cleaning in Bang Kapi?", a: "Yes, sofa cleaning starts at ฿1,100 and mattress cleaning starts at ฿1,500." },
+      ],
+    },
+  },
+  {
+    slug: "suan-luang",
+    aliases: ["Suan Luang", "สวนหลวง"],
+    featuredServices: ["weekly-cleaning", "house-cleaning", "condo-cleaning", "office-cleaning"],
+    th: {
+      name: "สวนหลวง",
+      title: "แม่บ้านรายสัปดาห์ & ทำความสะอาดสวนหลวง | Smile Clean",
+      description:
+        "บริการแม่บ้านรายสัปดาห์ ทำความสะอาดบ้านและคอนโดเขตสวนหลวง – พัฒนาการ – ศรีนครินทร์ ใกล้ฐานอ่อนนุช ฟรีค่าเดินทาง 8 กม. เริ่ม ฿280/ชม.",
+      intro: [
+        "สำนักงานใหญ่ของ Smile Clean ตั้งอยู่ในเขตสวนหลวง (ซอยอ่อนนุช 10) ทำให้ลูกค้าในเขตสวนหลวง พัฒนาการ และศรีนครินทร์ได้ความสะดวกรวดเร็วสูงสุดและแทบทั้งหมดอยู่ในระยะฟรีค่าเดินทาง",
+        "เหมาะทั้งสำหรับหมู่บ้านจัดสรรแนวพัฒนาการ-ศรีนครินทร์ คอนโดใกล้ Airport Rail Link หัวหมาก และสำนักงานในย่านสวนหลวง",
+      ],
+      buildings: "ครอบคลุมเขตสวนหลวง, ถนนพัฒนาการ, อ่อนนุช, ศรีนครินทร์ตอนกลาง และ Airport Link หัวหมาก",
+      travel: "อยู่ในเขตเดียวกับฐานตั้งต้นซอยอ่อนนุช 10 จึงแทบทุกจุดฟรีค่าเดินทาง (0–8 กม.)",
+      faqs: [
+        { q: "อยู่เขตสวนหลวงหรือพัฒนาการฟรีค่าเดินทางไหม?", a: "พื้นที่ส่วนใหญ่ในเขตสวนหลวงอยู่ในระยะ 0–8 กม. จากซอยอ่อนนุช 10 จึงฟรีค่าเดินทางครับ" },
+        { q: "รับแม่บ้านรายสัปดาห์สำหรับบ้านในหมู่บ้านแถวพัฒนาการไหม?", a: "รับครับ สามารถจัดรอบแม่บ้านรายสัปดาห์ 3–6 ชั่วโมง หรือทีม 2 คนให้เหมาะกับขนาดบ้านได้" },
+        { q: "ออฟฟิศในเขตสวนหลวงขอใบกำกับภาษีได้ไหม?", a: "ได้ครับ เราออกใบเสนอราคา ใบเสร็จ และใบกำกับภาษีถูกต้องสำหรับนิติบุคคล" },
+      ],
+    },
+    en: {
+      name: "Suan Luang",
+      title: "Weekly Maid & House Cleaning Suan Luang | Smile Clean",
+      description:
+        "Fast-dispatch weekly maid, house and condo cleaning in Suan Luang, Phatthanakan and Srinakarin. Free transport within 8 km of our Suan Luang base.",
+      intro: [
+        "Smile Clean is headquartered right in Suan Luang (Soi On Nut 10), giving homes, condos and offices across Phatthanakan and Srinakarin our fastest dispatch and free local transport within 8 km.",
+        "Whether you live in a gated housing estate or a condo near ARL Hua Mak, we bring all cleaning supplies and equipment.",
+      ],
+      buildings: "Covers Suan Luang, Phatthanakan, On Nut, Srinakarin and ARL Hua Mak residences and offices.",
+      travel: "Same district as our Soi On Nut 10 base — most addresses enjoy free transportation (0–8 km).",
+      faqs: [
+        { q: "Is transport free in Suan Luang and Phatthanakan?", a: "Most addresses in Suan Luang fall within 8 km of our Soi On Nut 10 base, where transport is free." },
+        { q: "Do you offer weekly cleaning for detached houses in Phatthanakan?", a: "Yes, you can schedule weekly 3–6 hour visits or a 2-cleaner team." },
+        { q: "Can offices in Suan Luang receive tax invoices?", a: "Yes, official quotations, receipts and tax invoices are available." },
+      ],
+    },
+  },
+  {
+    slug: "samut-prakan",
+    aliases: ["Samut Prakan", "สมุทรปราการ"],
+    featuredServices: ["weekly-cleaning", "house-cleaning", "condo-cleaning", "after-renovation"],
+    th: {
+      name: "สมุทรปราการ",
+      title: "แม่บ้านรายสัปดาห์ & ทำความสะอาดสมุทรปราการ | Smile Clean",
+      description:
+        "บริการแม่บ้านรายสัปดาห์ ทำความสะอาดบ้าน คอนโด และโรงงาน/ออฟฟิศย่านสมุทรปราการ – สำโรง – ศรีนครินทร์ – บางพลี เริ่ม ฿280/ชม. จองผ่าน LINE",
+      intro: [
+        "พื้นที่สมุทรปราการฝั่งใกล้กรุงเทพฯ เช่น สำโรง แบริ่ง-เทพารักษ์ ศรีนครินทร์ และบางนา-ตราดตอนต้น มีทั้งคอนโดแนว BTS สายสีเขียว หมู่บ้านขนาดใหญ่ และออฟฟิศจำนวนมาก",
+        "ทีมงานของเราให้บริการทั้งแม่บ้านรายสัปดาห์สำหรับบ้านและสำนักงาน รวมถึงบริการ Big Cleaning และหลังรีโนเวทภายในรัศมีให้บริการ 15 กม. จากอ่อนนุช",
+      ],
+      buildings: "ครอบคลุมสำโรง, ปู่เจ้า, เทพารักษ์, ศรีนครินทร์ตอนปลาย, บางแก้ว และคอนโดแนว BTS สำโรง – ปากน้ำ",
+      travel: "เดินทางจากอ่อนนุชออกทางสุขุมวิทหรือศรีนครินทร์สู่สมุทรปราการ ระยะให้บริการมาตรฐานสูงสุด 15 กม. (ตรวจสอบระยะทางก่อนนัดทุกครั้ง)",
+      faqs: [
+        { q: "รับทำความสะอาดในจังหวัดสมุทรปราการโซนไหนบ้าง?", a: "ครอบคลุมโซนที่อยู่ในระยะ 15 กม. จากอ่อนนุช เช่น สำโรง เทพารักษ์ ศรีนครินทร์ และบางแก้ว ส่งพิกัดทาง LINE เพื่อเช็กพื้นที่ได้เลย" },
+        { q: "รับทำความสะอาดหลังรีโนเวทหรือบ้านสร้างใหม่ในสมุทรปราการไหม?", a: "รับครับ บริการ After-Renovation เริ่มต้น ฿2,000 เก็บฝุ่นปูนและคราบสีละเอียด" },
+        { q: "จองแม่บ้านรายสัปดาห์สำหรับออฟฟิศแถวสำโรง-บางพลีได้ไหม?", a: "ได้ครับ อัตราออฟฟิศรายสัปดาห์เริ่มต้น ฿300/คน/ชม. พร้อมออกใบกำกับภาษี" },
+      ],
+    },
+    en: {
+      name: "Samut Prakan",
+      title: "Weekly Maid & House Cleaning Samut Prakan | Smile Clean",
+      description:
+        "Weekly maid service, house cleaning and post-renovation cleaning in Samut Prakan, Samrong and Srinakarin from ฿280/hr. Book via LINE or Messenger.",
+      intro: [
+        "Northern Samut Prakan — including Samrong, Thepharak, Srinakarin and Bang Kaeo — is home to BTS-connected condos, large family estates and commercial offices.",
+        "We cover addresses within 15 km of our On Nut base for weekly maid visits, deep cleaning and post-renovation handovers.",
+      ],
+      buildings: "Covers Samrong, BTS Samrong–Pak Nam corridors, Thepharak, Srinakarin and Bang Kaeo.",
+      travel: "Direct access south via Sukhumvit or Srinakarin; standard coverage extends up to 15 km from On Nut.",
+      faqs: [
+        { q: "Which parts of Samut Prakan do you cover?", a: "We cover areas within 15 km of our On Nut base, including Samrong, Thepharak, Srinakarin and Bang Kaeo." },
+        { q: "Do you offer post-renovation cleaning in Samut Prakan?", a: "Yes, After-Renovation cleaning starts from ฿2,000." },
+        { q: "Can offices in Samrong book weekly cleaning with tax invoices?", a: "Yes, weekly office cleaning starts at ฿300/cleaner/hr with official tax invoices available." },
       ],
     },
   },

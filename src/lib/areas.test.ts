@@ -4,10 +4,10 @@ import { AREAS, UNMAPPED_AREAS, areaForName } from "./areas";
 import { SERVICES } from "../data";
 import { getDictionary } from "../dictionaries";
 
-test("AREAS has 6 unique slugs with weekly-cleaning first and valid service slugs", () => {
-  assert.equal(AREAS.length, 6);
+test("AREAS has 10 unique slugs with weekly-cleaning first and valid service slugs", () => {
+  assert.equal(AREAS.length, 10);
   const slugs = new Set(AREAS.map((a) => a.slug));
-  assert.equal(slugs.size, 6);
+  assert.equal(slugs.size, 10);
   const validServices = new Set(SERVICES.map((s) => s.slug));
   for (const a of AREAS) {
     assert.equal(a.featuredServices[0], "weekly-cleaning");
@@ -24,13 +24,15 @@ test("every area has distinct non-thin th/en content and >= 3 FAQs", () => {
     assert.ok(a.en.intro.length >= 2);
     assert.ok(a.th.faqs.length >= 3);
     assert.ok(a.en.faqs.length >= 3);
+    assert.ok(a.th.title.length <= 65, `th title too long (${a.th.title.length}): ${a.th.title}`);
+    assert.ok(a.en.title.length <= 65, `en title too long (${a.en.title.length}): ${a.en.title}`);
     thIntros.add(a.th.intro[0]);
     enIntros.add(a.en.intro[0]);
     thTravels.add(a.th.travel);
   }
-  assert.equal(thIntros.size, 6);
-  assert.equal(enIntros.size, 6);
-  assert.equal(thTravels.size, 6);
+  assert.equal(thIntros.size, 10);
+  assert.equal(enIntros.size, 10);
+  assert.equal(thTravels.size, 10);
 });
 
 test("areaForName resolves TH/EN aliases case-insensitively and returns undefined for unknown", () => {
@@ -40,12 +42,12 @@ test("areaForName resolves TH/EN aliases case-insensitively and returns undefine
   assert.equal(areaForName("Nowhere"), undefined);
 });
 
-test("every name in en and th dict.areas.list either resolves or is in UNMAPPED_AREAS", async () => {
+test("every name in en and th dict.areas.list resolves to an area page", async () => {
   const en = await getDictionary("en");
   const th = await getDictionary("th");
-  const unmapped = new Set(UNMAPPED_AREAS);
+  assert.equal(UNMAPPED_AREAS.length, 0);
   for (const name of [...en.areas.list, ...th.areas.list]) {
     const resolved = areaForName(name);
-    assert.ok(resolved || unmapped.has(name), `Area name "${name}" neither resolves nor is in UNMAPPED_AREAS`);
+    assert.ok(resolved, `Area name "${name}" did not resolve`);
   }
 });
