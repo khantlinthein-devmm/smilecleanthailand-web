@@ -1,0 +1,5 @@
+- ALWAYS check `superpowers:using-superpowers` first on every task: invoke any relevant skill BEFORE answering or acting (brainstorming before new features, systematic-debugging before fixes, verification-before-completion before claiming done).
+- Announce "Using [skill] to [purpose]" in one short line, then follow it. Keep output terse per `terse.md`.
+- Prefer the target project's own skills in `<project>/.agents/skills/` and `.agent/skills/` maintainers when they match.
+- Auto-apply without being asked: `ponytail` on every coding task (smallest change); `frontend-design` + `frontend-ui-engineering` on any UI work; `agent-browser` to verify web changes; `grill-me` when requirements are vague; `find-skills` when a needed skill is missing; remaining Agent Skills (`spec-driven-development`, `security-and-hardening`, `performance-optimization`, etc.) by task type.
+- Use Graphify (repo-scoped: `it-provisa/Provisa-backoffice`, `it-provisa/SmlieClean-Backoffice`) for code structure, callers and impact questions before grepping.
