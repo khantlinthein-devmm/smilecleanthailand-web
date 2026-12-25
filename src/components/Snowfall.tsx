@@ -22,7 +22,7 @@ const FLAKES = [
 
 export default function Snowfall() {
   return (
-    <div aria-hidden className="snowfall-layer pointer-events-none absolute inset-0 overflow-hidden">
+    <div aria-hidden className="snowfall-layer pointer-events-none fixed inset-0 z-[60] overflow-hidden">
       {FLAKES.map((f, i) => (
         <span
           key={i}

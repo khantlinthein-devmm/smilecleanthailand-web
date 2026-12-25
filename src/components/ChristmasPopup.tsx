@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import type { Locale } from "@/lib/site";
-import Snowfall from "./Snowfall";
 
 export default function ChristmasPopup({ lang }: { lang: Locale }) {
   const [open, setOpen] = useState(false);
@@ -36,7 +35,6 @@ export default function ChristmasPopup({ lang }: { lang: Locale }) {
       onClick={close}
       className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4"
     >
-      <Snowfall />
       <div
         onClick={(e) => e.stopPropagation()}
         className="relative z-10 w-full max-w-md sm:max-w-lg rounded-3xl bg-white shadow-2xl overflow-hidden animate-fade-up"
