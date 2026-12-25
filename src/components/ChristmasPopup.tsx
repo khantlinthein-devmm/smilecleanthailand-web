@@ -39,7 +39,7 @@ export default function ChristmasPopup({ lang }: { lang: Locale }) {
       <Snowfall />
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative z-10 w-full max-w-sm rounded-3xl bg-white shadow-2xl overflow-hidden animate-fade-up"
+        className="relative z-10 w-full max-w-md sm:max-w-lg rounded-3xl bg-white shadow-2xl overflow-hidden animate-fade-up"
       >
         <button
           type="button"
@@ -57,18 +57,10 @@ export default function ChristmasPopup({ lang }: { lang: Locale }) {
             src="/christmas-2026.jpg"
             alt="Merry Christmas — Smile Clean Thailand"
             fill
-            sizes="(max-width: 420px) 100vw, 384px"
+            sizes="(max-width: 560px) 100vw, 512px"
             className="object-cover"
             priority
           />
-        </div>
-
-        <div className="px-4 py-3.5 text-center">
-          <p className="text-sm font-semibold text-ink">
-            {isThai
-              ? "สุขสันต์วันคริสต์มาส จากทีม Smile Clean Thailand"
-              : "Merry Christmas from Smile Clean Thailand"}
-          </p>
         </div>
       </div>
     </div>
