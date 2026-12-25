@@ -7,29 +7,15 @@ import { trackEvent } from "@/lib/pixel";
 import { IconChat, IconMessenger } from "./icons";
 import Snowfall from "./Snowfall";
 
-const STORAGE_KEY = "smileclean_xmas_2026_closed";
-
 export default function ChristmasPopup({ lang }: { lang: Locale }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    try {
-      if (sessionStorage.getItem(STORAGE_KEY) === "1") return;
-    } catch {
-      // Ignore storage access errors in private browsing.
-    }
     const timer = window.setTimeout(() => setOpen(true), 250);
     return () => window.clearTimeout(timer);
   }, []);
 
-  const close = () => {
-    setOpen(false);
-    try {
-      sessionStorage.setItem(STORAGE_KEY, "1");
-    } catch {
-      // Ignore storage access errors.
-    }
-  };
+  const close = () => setOpen(false);
 
   useEffect(() => {
     if (!open) return;
