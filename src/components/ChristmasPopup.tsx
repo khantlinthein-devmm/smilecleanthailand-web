@@ -5,6 +5,7 @@ import Image from "next/image";
 import { LINE_URL, MESSENGER_URL, type Locale } from "@/lib/site";
 import { trackEvent } from "@/lib/pixel";
 import { IconChat, IconMessenger } from "./icons";
+import Snowfall from "./Snowfall";
 
 const STORAGE_KEY = "smileclean_xmas_2026_closed";
 
@@ -51,9 +52,10 @@ export default function ChristmasPopup({ lang }: { lang: Locale }) {
       onClick={close}
       className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4"
     >
+      <Snowfall />
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-sm rounded-3xl bg-white shadow-2xl overflow-hidden animate-fade-up"
+        className="relative z-10 w-full max-w-sm rounded-3xl bg-white shadow-2xl overflow-hidden animate-fade-up"
       >
         <button
           type="button"

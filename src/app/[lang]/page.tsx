@@ -24,7 +24,6 @@ import HomeFaq from "@/components/HomeFaq";
 import PricingSection from "@/components/PricingSection";
 import QuickQuoteEstimator from "@/components/QuickQuoteEstimator";
 import ChristmasPopup from "@/components/ChristmasPopup";
-import Snowfall from "@/components/Snowfall";
 import {
   IconArrow,
   IconCalendar,
@@ -109,7 +108,6 @@ export default async function Home({
 
   return (
     <div className="overflow-hidden">
-      <Snowfall />
       <ChristmasPopup lang={locale} />
       <JsonLd nodes={[faqSchema(faqs)]} />
       {/* HERO */}
