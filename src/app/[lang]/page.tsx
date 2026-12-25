@@ -23,6 +23,7 @@ import HomeReviews from "@/components/HomeReviews";
 import HomeFaq from "@/components/HomeFaq";
 import PricingSection from "@/components/PricingSection";
 import QuickQuoteEstimator from "@/components/QuickQuoteEstimator";
+import ChristmasPopup from "@/components/ChristmasPopup";
 import {
   IconArrow,
   IconCalendar,
@@ -107,6 +108,7 @@ export default async function Home({
 
   return (
     <div className="overflow-hidden">
+      <ChristmasPopup lang={locale} />
       <JsonLd nodes={[faqSchema(faqs)]} />
       {/* HERO */}
       <Parallax className="relative bg-brand text-white">
