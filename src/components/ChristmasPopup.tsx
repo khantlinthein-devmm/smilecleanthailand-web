@@ -2,9 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { LINE_URL, MESSENGER_URL, type Locale } from "@/lib/site";
-import { trackEvent } from "@/lib/pixel";
-import { IconChat, IconMessenger } from "./icons";
+import type { Locale } from "@/lib/site";
 import Snowfall from "./Snowfall";
 
 export default function ChristmasPopup({ lang }: { lang: Locale }) {
@@ -65,40 +63,12 @@ export default function ChristmasPopup({ lang }: { lang: Locale }) {
           />
         </div>
 
-        <div className="p-4 sm:p-5 text-center">
+        <div className="px-4 py-3.5 text-center">
           <p className="text-sm font-semibold text-ink">
             {isThai
               ? "สุขสันต์วันคริสต์มาส จากทีม Smile Clean Thailand"
               : "Merry Christmas from Smile Clean Thailand"}
           </p>
-          <div className="mt-3 grid grid-cols-2 gap-2.5">
-            <a
-              href={LINE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => {
-                trackEvent("click_line", "christmas_popup", "LINE");
-                close();
-              }}
-              className="btn btn-line min-h-[44px] justify-center !px-3"
-            >
-              <IconChat className="w-4 h-4 shrink-0" />
-              <span>LINE</span>
-            </a>
-            <a
-              href={MESSENGER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => {
-                trackEvent("click_messenger", "christmas_popup", "Messenger");
-                close();
-              }}
-              className="btn min-h-[44px] justify-center !px-3 bg-[#0084FF] hover:bg-[#0073e6] text-white"
-            >
-              <IconMessenger className="w-4 h-4 shrink-0" />
-              <span>Messenger</span>
-            </a>
-          </div>
         </div>
       </div>
     </div>
