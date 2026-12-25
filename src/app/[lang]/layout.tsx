@@ -6,6 +6,7 @@ import "../globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MobileCtaBar from "@/components/MobileCtaBar";
+import ChristmasPopup from "@/components/ChristmasPopup";
 import Analytics from "@/components/Analytics";
 import JsonLd from "@/components/JsonLd";
 import { businessSchema, websiteSchema } from "@/lib/schema";
@@ -94,6 +95,7 @@ export default async function LangLayout({
         <main className="flex-1">{children}</main>
         <Footer lang={locale} dict={dict} />
         <MobileCtaBar dict={dict} lang={locale} />
+        <ChristmasPopup lang={locale} />
         <Analytics />
         <ScrollState />
         <PageTransition />

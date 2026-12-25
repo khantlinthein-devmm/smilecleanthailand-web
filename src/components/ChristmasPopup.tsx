@@ -11,8 +11,8 @@ export default function ChristmasPopup({ lang }: { lang: Locale }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setOpen(true), 250);
-    return () => window.clearTimeout(timer);
+    const frame = window.requestAnimationFrame(() => setOpen(true));
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   const close = () => setOpen(false);
